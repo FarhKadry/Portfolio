@@ -7,10 +7,5 @@
   gap: 32px;
 }
 .home__title {
-  font-size: clamp(56px, 8vw, 102px);
-}
-.home__note {
-  font-size: clamp(16px, 1.5vw, 20px);
-  padding: 0 24px;
-  text-align: center;
+  font-size: clamp(47px, 8vw, 102px);
 }

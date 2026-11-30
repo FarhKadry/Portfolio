@@ -1,5 +1,3 @@
-/* Figma: 74px wide panel flush to the left edge, 39px icons, 16px gap,
-   rounded on the right, 1px outline and a 2/3px solid shadow. */
 .sidebar {
   --w: 74px;
   --icon: 39px;
@@ -51,7 +49,7 @@
   height: 100%;
   object-fit: contain;
 }
-/* empty slot until the icons come from Supabase */
+/* empty slot until the icons come from Supabase
 .sidebar__slot {
   display: block;
   width: 100%;
@@ -59,7 +57,7 @@
   border: 1.5px dashed var(--lightBlack, #231F20);
   border-radius: 10px;
   opacity: 0.35;
-}
+} */
 
 /* the pull tab */
 .sidebar__toggle {

@@ -122,14 +122,21 @@ h6{
 .text_shadow3{
   text-shadow: 3px 4px 0 var(--mediumBlack);
 }
-/* Scales with the font size, so it stays right at any screen size */
 .text_shadowEm{
-  text-shadow: 0 0.11em 0 var(--mediumBlack);
+      text-shadow: 0.01em 0.11em 0 var(--mediumBlack)
 }
 
 /* ---------- Outline ---------- */
-/* Outline drawn behind the fill (like Figma's "outside" stroke); scales with font size */
 .text_strokeEm{
   -webkit-text-stroke: 0.0625em var(--mediumBlack);
   paint-order: stroke fill;
+}
+.text_alignCenter{
+  text-align: center;
+}
+.lineHeight1{
+  line-height: 80%;
+}
+.beneath{
+  z-index: -1;
 }

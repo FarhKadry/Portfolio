@@ -12,8 +12,6 @@ const BOX = {
   phone: { left: 28, top: 77, width: 300, height: 467 },
 };
 
-// "Farh Kadry!" — one span per letter so they can pop in one by one.
-// Classes build each letter's look; sizes per layout are in launch.css.
 const LOGO = [
   { ch: 'F', cls: 'font_pacifico font_pink2 logo__F' },
   { ch: 'a', cls: 'font_bricolage font_teal1 text_bold logo__arh' },
