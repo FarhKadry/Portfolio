@@ -4,14 +4,9 @@ import Avatar from '../components/common/Avatar';
 import WelcomeText from './WelcomeText';
 import './preloader.css';
 
-// The loading window. It sits in the launch scene (same design units, see
-// launch/scale.js), so when loading is done it can shrink straight into the
-// monitor's screen: `morphing` switches it to the screen's size and position.
 export default function Preloader({ layout = 'desktop', loader, morphing = false }) {
   const bar = useRef(null);
 
-  // Progress bar: real loading progress, but never ahead of the Welcome animation,
-  // so it always reaches 100% right as the animation finishes.
   useEffect(() => {
     let raf;
     const tick = (now) => {

@@ -1,0 +1,13 @@
+.mainNav ul {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* BURGER VER */
+.mainNav.mobile ul {
+    flex-direction: column;
+}

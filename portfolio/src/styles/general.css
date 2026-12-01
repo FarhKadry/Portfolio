@@ -45,8 +45,14 @@ h4{
 h5{
   font-size: 32px;
 }
-h6{
+.h5_2{
   font-size: 24px;
+}
+.h5_3{
+  font-size: 21px;
+}
+h6{
+  font-size: 18px;
 }
 
 /* ---------- Font families ---------- */
@@ -139,4 +145,7 @@ h6{
 }
 .beneath{
   z-index: -1;
+}
+main{
+  margin-top: 80px
 }

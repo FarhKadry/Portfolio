@@ -1,0 +1,87 @@
+.searchBar {
+    --closed-w: 57px;
+    --open-w: 239px; 
+    --sb-ink: var(--mediumblack, #191919);
+    --sb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: var(--closed-w);
+    height: 46px;
+    padding: 0 0 0 6.5px;
+    background: #fc4d91;
+    border: 1px solid var(--sb-ink);
+    border-bottom-width: 5px;
+    border-radius: 17px;
+    overflow: hidden;
+    cursor: pointer;
+    transition:
+        width 0.6s var(--sb-ease),
+        height 0.6s var(--sb-ease),
+        padding 0.6s var(--sb-ease),
+        background-color 0.45s ease,
+        border-width 0.45s var(--sb-ease),
+        border-radius 0.6s var(--sb-ease),
+        transform 0.2s var(--sb-ease);
+}
+.searchBar:not(.open):hover { transform: translateY(2px); border-bottom-width: 3px; }
+
+.searchBar.open {
+    width: var(--open-w);
+    height: 58px;
+    padding-left: 12px;
+    background: var(--secondarybg, #edefc2);
+    border-width: 1.5px;
+    border-radius: 12px;
+    cursor: auto;
+}
+
+.searchBar .searchIcon {
+    all: unset;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 38px;
+    border-radius: 17px;
+    background: transparent;
+    color: var(--sb-ink);
+    cursor: pointer;
+    transition: background-color 0.45s ease 0.1s, transform 0.2s var(--sb-ease);
+}
+.searchBar.open .searchIcon { background: var(--thirdbg, #fffce5); }
+.searchBar.open .searchIcon:hover { transform: scale(1.06); }
+.searchBar .searchIcon:focus-visible { outline: 2px solid var(--sb-ink); outline-offset: 2px; }
+
+.searchBar .searchInput {
+    all: unset;
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    margin-left: 0;
+    padding: 0 12px 0 0;
+    background: transparent;
+    color: var(--sb-ink);
+    font-family: "DM Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    caret-color: var(--accent1lvl1, #f63b7b);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, margin 0.6s var(--sb-ease);
+}
+.searchBar .searchInput::placeholder { color: rgb(25 25 25 / 0.4); opacity: 1; }
+.searchBar.open .searchInput {
+    margin-left: 13px;
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0.2s, 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .searchBar,
+    .searchBar * { transition-duration: 0.01ms !important; }
+}

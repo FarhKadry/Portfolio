@@ -1,0 +1,172 @@
+/* tokens mirror the Figma variables — delete if they already live in your global css */
+.headerCont {
+    --mainbg: #f3f5d7;
+    --secondarybg: #edefc2;
+    --thirdbg: #fffce5;
+    --mediumblack: #191919;
+    --pitchblack: #000;
+    --accent1lvl1: #f63b7b;
+    --accent1lvl2: #f4538a;
+
+    --ease-fluid: cubic-bezier(0.65, 0, 0.5, 1);
+    --ease-out: cubic-bezier(0.22, 1, 0.6, 1);
+
+    /* sticky: stays at the top, slides out on scroll down, back in on scroll up */
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--mainbg);
+    border-block: 4px solid var(--mediumblack);
+    transform: translateY(0);
+    transition: transform 0.4s var(--ease-out);
+    will-change: transform;
+}
+.headerCont.isHidden {
+    transform: translateY(calc(-100% - 2px)); /* -100% already includes the borders */
+}
+
+.headerCont header {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    min-height: 76px;
+    padding-right: 40px;
+}
+
+/* ───────── logo ───────── */
+.headerCont .logo {
+    flex-shrink: 0;
+    width: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.4s var(--ease-out);
+}
+.headerCont .logo img {
+    display: block;
+    width: 48px;
+    height: auto;
+    transition: transform 0.4s var(--ease-out);
+}
+.headerCont .logo:hover img { transform: rotate(-6deg) scale(1.06); }
+
+/* shrink the right-side buttons so they fit the shorter bar */
+.headerCont .quoteBtn { padding-block: 2px; }
+.headerCont .quoteAvatar { width: 48px; height: 48px; }
+.headerCont .quoteLabel { font-size: 16px; }
+.headerCont .searchBar { height: 42px; }
+.headerCont .searchBar.open { height: 50px; }
+
+/* ───────── nav ───────── */
+.navCont {
+    display: flex;
+    margin-right: auto;
+}
+
+/* ───────── right side ───────── */
+.actionsCont {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* ───────── burger (mobile only) ───────── */
+.burgermenu {
+    display: none;
+    flex-shrink: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 48px;
+    height: 46px;
+    padding: 0;
+    background: var(--thirdbg);
+    border: 1px solid var(--mediumblack);
+    border-bottom-width: 4px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-out), border-bottom-width 0.2s var(--ease-out);
+}
+.burgermenu:hover { transform: translateY(2px); border-bottom-width: 2px; }
+.burgermenu span {
+    display: block;
+    width: 20px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--mediumblack);
+    transition: transform 0.45s var(--ease-fluid), opacity 0.25s ease;
+}
+.menuOpen .burgermenu span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.menuOpen .burgermenu span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.menuOpen .burgermenu span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+/* ───────── mobile menu ───────── */
+.mobileMenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 4px; /* sits under the header's bottom border */
+    grid-template-rows: 0fr;
+    background: var(--mainbg);
+    transition: grid-template-rows 0.5s var(--ease-fluid);
+}
+.menuOpen .mobileMenu { grid-template-rows: 1fr; }
+.mobileMenuInner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ───────── responsive ───────── */
+
+/* laptop: tighten the bar */
+@media (max-width: 1240px) {
+    .headerCont header { padding-right: 24px; }
+    .headerCont .logo { width: 120px; }
+    .navCont .headerNav { width: clamp(86px, 9vw, 119px); }
+
+    /* make room for the open search by tucking the quote label away */
+    .searchOpen .quoteBtn { gap: 0; padding-right: 6px; }
+    .searchOpen .quoteLabel { max-width: 0; opacity: 0; }
+}
+
+/* tablet + phone: burger menu */
+@media (max-width: 900px) {
+    .headerCont header { min-height: 64px; padding-right: 16px; }
+    .headerCont .logo { width: auto; padding: 0 16px; }
+    .headerCont .logo img { width: 42px; }
+    .navCont { display: none; }
+    .actionsCont { gap: 10px; }
+    .burgermenu { display: flex; }
+    .mobileMenu { display: grid; }
+
+    .headerCont .quoteAvatar { width: 42px; height: 42px; }
+    .burgermenu { width: 44px; height: 42px; }
+}
+
+/* phone: avatar-only quote button, search takes the free space */
+@media (max-width: 600px) {
+    .headerCont .logo { padding: 0 12px; }
+    .headerCont .logo img { width: 38px; }
+    .headerCont .quoteBtn { gap: 0; padding: 2px 4px; max-width: 64px; }
+    .headerCont .quoteLabel { max-width: 0; opacity: 0; }
+    .headerCont .searchBar { --open-w: min(239px, calc(100vw - 150px)); }
+
+    .searchOpen .quoteBtn {
+        max-width: 0;
+        padding-inline: 0;
+        margin-right: -10px;
+        border-width: 0;
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .headerCont,
+    .headerCont *,
+    .headerCont *::before { transition-duration: 0.01ms !important; }
+}
