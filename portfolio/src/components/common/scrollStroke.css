@@ -1,0 +1,19 @@
+.scrollStroke {
+  position: absolute;
+  left: 0;
+  top: var(--introPad, 0px); /* y = 0 in the viewBox sits on the text's top edge */
+  width: 100%;
+  height: auto;
+  translate: 0 -21.43%; /* the 420 units drawn above the text (420 / 1960) */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scrollStroke,
+.scrollStroke * {
+  transition: none;
+}
+
+.scrollStroke__path {
+  stroke: var(--accent1Lvl1);
+}

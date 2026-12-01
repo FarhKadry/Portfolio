@@ -6,6 +6,7 @@ import Sidebar from './../components/layout/Sidebar';
 import './home.css';
 import Header from '../components/layout/header';
 import ShowcaseShelf from '../components/layout/showcaseShelf';
+import IntroStatement from '../components/layout/introStatement';
 
 export default function Home() {
   return (
@@ -15,14 +16,15 @@ export default function Home() {
     <main >
       <Sidebar />
       <div className="home__hero">
-      <h1 className="home__title text_extraBold font_mainBg text_strokeEm text_shadowEm text_alignCenter lineHeight1">
+      <h1 className="home__title floatIn text_extraBold font_mainBg text_strokeEm text_shadowEm text_alignCenter lineHeight1">
         Designed to be <br></br> <span className="font_pacifico font_pink2 text_medium">remembered</span>
       </h1>
       <ShowcaseShelf />
 
       </div>
+      <IntroStatement />
     </main>
     </>
-    
+
   );
 }
