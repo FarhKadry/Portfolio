@@ -1,0 +1,201 @@
+.sec3 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(40px, 5.6vw, 72px);
+  padding: clamp(64px, 8vw, 112px) 20px clamp(80px, 9.6vw, 128px);
+}
+
+/* ---------- Titles ---------- */
+.sec3__titles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.3vw, 17px);
+  text-align: center;
+}
+
+.sec3__heading {
+  max-width: 7.7em; /* wraps after "What can I" like Figma */
+}
+
+/* the yellow star at the end of the first line — em, so it scales with the heading */
+.sec3__star {
+  position: absolute;
+  left: 76%;
+  top: -0.38em;
+  width: 0.75em;
+  height: auto;
+  rotate: 50deg;
+  pointer-events: none;
+}
+
+/* ---------- Phones ---------- */
+.sec3__phones {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(14px, 1.7vw, 22px);
+  width: 100%;
+}
+
+.sec3__phone {
+  flex: none;
+  width: clamp(110px, 15.4vw, 197px);
+  margin-top: clamp(24px, 3.7vw, 47px); /* side phones sit lower */
+}
+
+.sec3__phone--featured {
+  width: clamp(130px, 18.2vw, 233px);
+  margin-top: 0;
+}
+
+/* phones: a sideways swipe row instead of squeezing three phones in */
+@media (max-width: 640px) {
+  .sec3__phones {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0 12vw 40px;
+    scrollbar-width: none;
+  }
+
+  .sec3__phones::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sec3__phone,
+  .sec3__phone--featured {
+    width: 62vw;
+    margin-top: 0;
+    scroll-snap-align: center;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.sec3__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(14px, 2.1vw, 30px);
+}
+
+/* ==================== Phone ==================== */
+/* Sizes inside the phone use cqw (% of the phone's width), so the whole thing scales from one width */
+.phone {
+  display: block;
+  width: 100%;
+  aspect-ratio: 291.05 / 573;
+  container-type: inline-size;
+  text-decoration: none;
+  filter: drop-shadow(11px 9px 0 var(--mediumBlack));
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the middle phone in Figma: thin hard edge + soft drop shadow */
+.phone--featured {
+  filter: drop-shadow(2.3px 2.3px 0 var(--mediumBlack)) drop-shadow(14px 25px 10px rgba(0, 0, 0, 0.25));
+}
+
+.phone__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Screen ---------- */
+.phone__screen {
+  position: absolute;
+  left: 4.687%;
+  top: 1.984%;
+  width: 90.62%;
+  height: 96.03%;
+  border-radius: 14.5% / 7.1%;
+  overflow: hidden;
+  background: var(--mediumBlack);
+}
+
+.phone__shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* ---------- Hover panel ---------- */
+/* taller than the screen with an arched top, parked below it */
+.phone__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -21%;
+  height: 136%;
+  background: var(--mainBg);
+  border-radius: 52% 52% 0 0 / 18% 18% 0 0;
+  transform: translateY(100%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); /* settles back down gently */
+}
+
+/* ---------- Info (arrow, title, tags) ---------- */
+.phone__info {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4cqw;
+  padding: 40.6cqw 5.5cqw 0;
+  opacity: 0;
+  transform: translateY(-4cqw);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.phone__go {
+  align-self: flex-end;
+  font-size: 7.3cqw; /* scales the ArrowButton with the phone */
+}
+
+/* the arrow turns active once the panel and text are in */
+.phone {
+  --arrowBtn-delay: 0.75s;
+}
+
+.phone__title {
+  font-size: 12.5cqw;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.phone__tags {
+  width: 62.5cqw;
+  font-size: 6.25cqw;
+  letter-spacing: -0.07em;
+  line-height: 1.15;
+}
+
+/* ---------- Hover / keyboard focus ---------- */
+.phone:hover .phone__panel,
+.phone:focus-visible .phone__panel {
+  transform: translateY(0);
+  transition: transform 0.45s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+.phone:hover .phone__info,
+.phone:focus-visible .phone__info {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease-out 0.35s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s; /* waits for the panel */
+}
+
+.phone:focus-visible {
+  outline: none;
+}
+
+.phone:focus-visible .phone__screen {
+  outline: 3px solid var(--accent1Lvl1);
+  outline-offset: 4px;
+}

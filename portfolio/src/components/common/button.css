@@ -44,6 +44,9 @@
         width: 1.4em;
         transform: rotate(-8deg);
     }
+    .btn_pink:hover{
+        background-color: var(--accent1Lvl2);
+    }
 }
 /* touch screens get the pressed look while the finger is down */
 .btn1:active{
@@ -56,6 +59,15 @@
 .btn1:focus-visible{
     outline: 2px solid var(--mediumBlack);
     outline-offset: 0.5em;
+}
+
+/* ---------- Colours ---------- */
+.btn_pink{
+    background: var(--accent1Lvl1);
+    color: var(--pitchBlack);
+}
+.btn_pink:active{
+    background-color: var(--accent1Lvl2);
 }
 
 /* ---------- Sizes ---------- */

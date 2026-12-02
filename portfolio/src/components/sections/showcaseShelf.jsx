@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from './../../utils/supabase';
-import { useLayout } from './../../launch/scale';
+import { supabase } from '../../utils/supabase';
+import { useLayout } from '../../launch/scale';
 import arrow from '././../../assets/arrow.svg';
 import './showcaseShelf.css';
 

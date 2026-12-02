@@ -241,3 +241,65 @@
     animation-delay: 0ms;
   }
 }
+
+/* ---------- Scroll appear ----------
+   Plays as the element scrolls into view, tied to the scroll (CSS scroll timeline:
+   Chrome, Edge, Safari 26+). Browsers without it just show the element as is.
+   Add shift1/2/3 to make an element start a little later than the one before it. */
+.shift1 { --shift: 4%; }
+.shift2 { --shift: 8%; }
+.shift3 { --shift: 12%; }
+
+@supports (animation-timeline: view()) {
+  .appearRise,
+  .appearPop,
+  .appearWipe {
+    animation-duration: auto;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: cover calc(2% + var(--shift, 0%)) cover calc(26% + var(--shift, 0%));
+  }
+
+  .appearRise {
+    animation-name: appear-rise;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .appearPop {
+    animation-name: appear-pop;
+    animation-timing-function: linear;
+  }
+
+  .appearWipe {
+    animation-name: appear-wipe;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+
+/* drifts up and unblurs */
+@keyframes appear-rise {
+  from { opacity: 0; transform: translateY(0.6em); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* grows in, overshoots with a little tilt, settles */
+@keyframes appear-pop {
+  0% { opacity: 0; transform: scale(0.5) rotate(-6deg); }
+  55% { opacity: 1; transform: scale(1.08) rotate(2deg); }
+  80% { transform: scale(0.97) rotate(-1deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* revealed left to right (the extra inset keeps the outline and shadow from being clipped) */
+@keyframes appear-wipe {
+  from { clip-path: inset(-20% 100% -40% -5%); transform: translateX(-0.3em); }
+  to { clip-path: inset(-20% -5% -40% -5%); transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appearRise,
+  .appearPop,
+  .appearWipe {
+    animation: none;
+  }
+}
