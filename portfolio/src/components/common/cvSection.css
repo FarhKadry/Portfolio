@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400&display=swap');
+
+.cvSection {
+  padding: 28px 0;
+  border-bottom: 1.5px solid var(--mediumBlack);
+}
+
+.cvSection__label {
+  padding-top: 16px;
+  font-size: 16px;
+  letter-spacing: 2.24px;
+  text-transform: uppercase;
+}
+
+/* content sits indented under the label, like Figma */
+.cvSection__body {
+  max-width: 702px;
+  padding-left: 92px;
+}
+
+/* Profile name + line */
+.cvSection__name {
+  padding-top: 20px;
+  font-size: 24px;
+}
+.cvSection__lead {
+  padding: 20px 0;
+  max-width: 610px;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+/* Skills / Languages line */
+.cvSection__list {
+  padding-top: 16px;
+  max-width: 610px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Experience / Education rows */
+.cvEntry {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 610px;
+  padding-top: 22px;
+}
+.cvEntry__title {
+  font-size: 21px;
+}
+.cvEntry__meta {
+  font-size: 16px;
+}
+.cvEntry__text {
+  padding: 16px 0 6px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* TABLET */
+@media (max-width: 1150px) {
+  .cvSection__body {
+    padding-left: 48px;
+  }
+}
+
+/* PHONE */
+@media (max-width: 560px) {
+  .cvSection {
+    padding: 20px 0;
+  }
+  .cvSection__label {
+    padding-top: 8px;
+    font-size: 14px;
+  }
+  .cvSection__body {
+    padding-left: 0;
+  }
+  .cvSection__name {
+    padding-top: 14px;
+    font-size: 20px;
+  }
+  .cvSection__lead {
+    padding: 12px 0;
+    font-size: 16px;
+  }
+  .cvEntry {
+    padding-top: 16px;
+  }
+  .cvEntry__title {
+    font-size: 18px;
+  }
+  .cvEntry__meta,
+  .cvEntry__text,
+  .cvSection__list {
+    font-size: 15px;
+  }
+  .cvEntry__text {
+    padding: 10px 0 4px;
+  }
+}

@@ -20,7 +20,7 @@ function sizeFor(i, count) {
   return opensPair && i === count - 1 ? 'wide' : PATTERN[i % 5];
 }
 
-// Slider images for the hover. The column can come back nested ([[...]]) or with
+// Slider images for the hover
 function slidesOf(slider) {
   if (!Array.isArray(slider)) return [];
   return [...new Set(slider.flat(Infinity).filter((src) => typeof src === 'string' && src.trim() !== ''))];

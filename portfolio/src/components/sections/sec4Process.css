@@ -1,10 +1,7 @@
 .sec4 {
   position: relative;
   width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  aspect-ratio: 1280 / 3200;
-  container-type: inline-size;
+  padding: 112px 20px 128px;
 }
 
 .sec4,
@@ -12,34 +9,29 @@
   transition: none;
 }
 
-.sec4__svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+.sec4__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 60px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 90px 80px 120px;
+  border: 50px solid transparent;
+  border-image: url("../../assets/cork board.jpg") 50 fill / 50px / 0 round;
+  filter: drop-shadow(8px 10px 0 var(--lightBlack));
 }
 
-.sec4__line {
-  fill: none;
-  stroke: var(--accent1Lvl1);
-  stroke-width: 110;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  visibility: hidden;
-}
 .sec4__head {
-  position: absolute;
-  left: 5%;
-  top: 2.2%;
-  width: 50%;
+  position: sticky;
+  top: 140px;
+  flex: 1 1 0;
   display: flex;
   flex-direction: column;
-  gap: 1.6cqw;
+  gap: 18px;
   z-index: 2;
 }
 
-/* heading + subheading sizes come from the shared .heading / .subheading in general.css */
 .sec4__heading {
   line-height: 0.95;
 }
@@ -62,62 +54,69 @@
 }
 
 .sec4__lead {
-  font-size: 1.5cqw;
+  align-self: flex-start;
+  max-width: 34ch;
+  padding: 14px 18px;
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.5;
-  max-width: 34ch;
   color: var(--mediumBlack);
+  background: var(--thirdBg);
+  border: 2px solid var(--mediumBlack);
+  box-shadow: 5px 6px 0 var(--mediumBlack);
+  rotate: -1.5deg;
 }
 
 .sec4__stack {
-  position: absolute;
+  flex: 0 0 540px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  z-index: 2;
-}
-
-.sec4__stack--a {
-  left: 5%;
-  width: 39%;
-  top: 16.25%;
-  height: 35.625%;
-}
-
-.sec4__stack--b {
-  left: 55%;
-  width: 40%;
-  top: 55%;
-  height: 41.25%;
+  gap: 140px;
 }
 
 .sec4__step {
   position: sticky;
-  top: calc(14vh + var(--i) * 2.2cqw);
+  top: calc(120px + var(--i) * 26px);
   display: flex;
   flex-direction: column;
-  gap: 1.1cqw;
-  padding: 2.4cqw;
-  border: 3px solid var(--mediumBlack);
-  border-radius: 2.2cqw;
-  box-shadow: 0.7cqw 0.8cqw 0 var(--mediumBlack);
+  gap: 12px;
+  width: 100%;
+  aspect-ratio: 637 / 570;
+  padding: 46px 44px 70px;
+  background: url("../../assets/paper1.svg") no-repeat center / 100% 100%;
   transform-origin: 50% 0;
 }
 
-.sec4__step--yellow { background: var(--extraAccent); }
-.sec4__step--teal { background: var(--accent2Lvl1); }
-.sec4__step--pink { background: var(--accent1Lvl2); }
-.sec4__step--cream { background: var(--thirdBg); }
+.sec4__pin {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  border-radius: 50%;
+  border: 2.5px solid var(--mediumBlack);
+  box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.sec4__pin--yellow,
+.sec4__badge--yellow { background: var(--extraAccent); }
+.sec4__pin--teal,
+.sec4__badge--teal { background: var(--accent2Lvl1); }
+.sec4__pin--pink,
+.sec4__badge--pink { background: var(--accent1Lvl2); }
+.sec4__pin--cream,
+.sec4__badge--cream { background: var(--secondaryBg); }
 
 .sec4__stepTop {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 1.2cqw;
+  margin-bottom: 6px;
 }
 
 .sec4__num {
-  font-size: 6.8cqw;
+  font-size: 72px;
   font-weight: 800;
   line-height: 0.8;
   letter-spacing: -0.05em;
@@ -128,14 +127,13 @@
 }
 
 .sec4__badge {
-  width: 5.6cqw;
-  height: 5.6cqw;
+  width: 64px;
+  height: 64px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--thirdBg);
   border: 2.5px solid var(--mediumBlack);
-  box-shadow: 0.25cqw 0.3cqw 0 var(--mediumBlack);
+  box-shadow: 3px 4px 0 var(--mediumBlack);
   rotate: 8deg;
 }
 
@@ -144,7 +142,7 @@
 }
 
 .sec4__title {
-  font-size: 2.9cqw;
+  font-size: 32px;
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -152,7 +150,7 @@
 }
 
 .sec4__text {
-  font-size: 1.45cqw;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1.45;
   color: var(--mediumBlack);
@@ -161,62 +159,92 @@
 .sec4__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6cqw;
-  margin-top: 0.4cqw;
+  gap: 8px;
+  margin-top: 4px;
   padding: 0;
   list-style: none;
 }
 
 .sec4__chips li {
-  font-size: 1.15cqw;
+  font-size: 13px;
   font-weight: 600;
-  padding: 0.45cqw 1cqw;
+  padding: 5px 12px;
   border-radius: 999px;
   background: var(--thirdBg);
   border: 1.5px solid var(--mediumBlack);
   color: var(--mediumBlack);
 }
 
-.sec4__step--cream .sec4__chips li {
-  background: var(--secondaryBg);
+@media (max-width: 1150px) {
+  .sec4 {
+    padding: 88px 20px 104px;
+  }
+
+  .sec4__inner {
+    gap: 40px;
+    padding: 70px 50px 100px;
+  }
+
+  .sec4__stack {
+    flex-basis: 460px;
+    gap: 120px;
+  }
+
+  .sec4__step {
+    padding: 40px 36px 60px;
+    gap: 10px;
+  }
+
+  .sec4__num { font-size: 58px; }
+  .sec4__title { font-size: 26px; }
+  .sec4__text { font-size: 15px; }
+  .sec4__badge { width: 54px; height: 54px; }
+  .sec4__lead { font-size: 16px; }
 }
 
-/* ---------- Phones: plain stacked column, stroke hidden ---------- */
-@media (max-width: 540px) {
-  .sec4 {
-    aspect-ratio: auto;
-    display: flex;
+@media (max-width: 900px) {
+  .sec4__inner {
     flex-direction: column;
-    gap: 28px;
-    padding: 40px 20px 80px;
+    align-items: center;
   }
 
-  .sec4__svg {
-    display: none;
-  }
-
-  .sec4__head,
-  .sec4__stack {
+  .sec4__head {
     position: static;
     width: 100%;
-    height: auto;
-    gap: 28px;
+    max-width: 520px;
   }
 
-  .sec4__lead { font-size: 16px; }
+  .sec4__stack {
+    flex-basis: auto;
+    width: 100%;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 540px) {
+  .sec4 {
+    padding: 64px 12px 80px;
+  }
+
+  .sec4__inner {
+    gap: 28px;
+    padding: 36px 6px 48px;
+    border-width: 30px;
+    border-image-width: 30px;
+  }
+
+  .sec4__stack {
+    gap: 24px;
+  }
 
   .sec4__step {
     position: static;
-    padding: 22px;
-    gap: 10px;
-    border-radius: 22px;
-    box-shadow: 6px 7px 0 var(--mediumBlack);
+    aspect-ratio: auto;
+    padding: 46px 24px 56px;
   }
 
-  .sec4__num { font-size: 64px; }
-  .sec4__title { font-size: 28px; }
-  .sec4__text { font-size: 16px; }
-  .sec4__badge { width: 60px; height: 60px; }
-  .sec4__chips { gap: 8px; }
-  .sec4__chips li { font-size: 13px; padding: 5px 12px; }
+  .sec4__num { font-size: 52px; }
+  .sec4__title { font-size: 24px; }
+  .sec4__text { font-size: 15px; }
+  .sec4__badge { width: 50px; height: 50px; }
 }

@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import Header from '../components/layout/header';
 import Sidebar from '../components/layout/Sidebar';
 import Sec1Services from '../components/sections/servicesSec1';
+import Sec2Services from '../components/sections/servicesSec2';
 import './../styles/general.css';
 
 // when the section's intro finishes (panel: 750ms delay + 900ms scale)
@@ -27,6 +28,7 @@ const Services = () => {
     <main>
         <Sidebar />
         <Sec1Services />
+        <Sec2Services />
     </main>
     </> );
 }

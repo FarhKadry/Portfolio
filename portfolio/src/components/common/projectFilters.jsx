@@ -3,8 +3,6 @@ import SearchBar from './searchBar';
 import star from '../../assets/sticker-star.svg';
 import './projectFilters.css';
 
-// The "Projects" window: title, search, grid/list toggle and category chips.
-// No state of its own — the page passes values + setters down.
 export default function ProjectFilters({ categories, active, onCategory, onSearch, view, onView }) {
   const chips = [{ categoryID: 'all', name: 'All Projects' }, ...categories];
 

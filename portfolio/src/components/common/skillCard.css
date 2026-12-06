@@ -1,0 +1,56 @@
+.skillCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 190px;
+  height: 157px;
+  padding: 22px 18px 8px;
+  background: no-repeat center / 100% 100%;
+  filter: drop-shadow(5px 7px 0 var(--mediumBlack));
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: translate 0.25s ease, filter 0.25s ease;
+}
+
+.skillCard:hover {
+  translate: 0 -4px;
+  filter: drop-shadow(7px 10px 0 var(--mediumBlack));
+}
+
+.skillCard:active {
+  cursor: grabbing;
+}
+
+.skillCard--cream {
+  background-image: url("../../assets/skillcolor 1.png");
+}
+
+.skillCard--yellow {
+  background-image: url("../../assets/skillcolor 2.png");
+}
+
+.skillCard--teal {
+  background-image: url("../../assets/skillcolor 3.png");
+}
+
+.skillCard--pink {
+  background-image: url("../../assets/skillcolor 4.png");
+}
+
+.skillCard__icon {
+  width: 46px;
+  height: auto;
+  pointer-events: none;
+}
+
+.skillCard__name {
+  margin: 0;
+  font-size: 24.8px;
+  line-height: 0.818;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: var(--mediumBlack);
+}

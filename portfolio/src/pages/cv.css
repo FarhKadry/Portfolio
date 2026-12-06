@@ -1,0 +1,56 @@
+.cvPage {
+  padding: 60px 100px 140px;
+}
+
+/* ---------- Buttons ---------- */
+.cvActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* smaller version of btn1 (16px, like Figma); everything else scales from it */
+.btn_small {
+  font-size: 16px;
+  min-width: 0;
+  padding: 0.6em 1.5em;
+}
+
+/* ---------- The sheet ---------- */
+.cvSheet {
+  max-width: 1081px;
+  margin-top: 45px;
+  padding: 24px;
+  background: var(--thirdBg);
+  border: 3px solid var(--mediumBlack);
+  filter: drop-shadow(10px 12px 0 var(--mediumBlack));
+}
+
+/* TABLET */
+@media (max-width: 1150px) {
+  .cvPage {
+    padding: 40px 40px 100px;
+  }
+  .cvSheet {
+    margin-top: 36px;
+  }
+}
+
+/* PHONE */
+@media (max-width: 560px) {
+  .cvPage {
+    padding: 24px 16px 80px;
+  }
+  .cvActions {
+    gap: 12px;
+  }
+  .btn_small {
+    font-size: 15px;
+  }
+  .cvSheet {
+    margin-top: 28px;
+    padding: 8px 18px;
+    border-width: 2px;
+    filter: drop-shadow(6px 7px 0 var(--mediumBlack));
+  }
+}

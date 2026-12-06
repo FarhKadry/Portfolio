@@ -1,0 +1,244 @@
+.sec2Services {
+  position: relative;
+  padding: 112px 20px 128px;
+  overflow: clip;
+}
+
+.skillsHead {
+  position: absolute;
+  top: 112px;
+  left: max(20px, calc(50% - 405px));
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.skillsHead .subheading,
+.skillsHeading .w,
+.skillsStar {
+  transition: none;
+}
+
+.skillsHeading .w {
+  display: inline-block;
+}
+
+.skillsStar {
+  position: absolute;
+  left: 2px;
+  top: -8px;
+  width: 20px;
+  pointer-events: none;
+}
+
+.skillsArea {
+  margin-top: 60px;
+  height: 871px;
+}
+
+.skillsStage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1280px;
+  height: 1341px;
+  margin-left: -640px;
+  transform-origin: top center;
+  scale: 0.75;
+}
+
+.skillsLayer {
+  position: absolute;
+  inset: 0;
+  translate: 0 -120px;
+}
+
+.skillsStroke {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 1341px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.skillsSeg {
+  fill: none;
+  stroke: var(--accent1Lvl1);
+  stroke-width: 163.89;
+  stroke-linecap: round;
+  transition: none;
+}
+
+.skillsBack {
+  position: absolute;
+  left: 364.5px;
+  top: 506px;
+  width: 991px;
+  height: 772px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.skillsFrontPos {
+  position: absolute;
+  left: 528.5px;
+  top: 549.4px;
+  width: 876px;
+  height: 726px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.skillsFront {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 441.85px 606.7px;
+  transform: rotate(-16.2deg) skewX(var(--k, 0deg)) scaleY(var(--s, 1)) rotate(16.2deg);
+  transition: none;
+}
+
+.skillsDrag {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 2;
+  transition: none;
+}
+
+.skillsPos {
+  --r: var(--rd);
+  transform: rotate(var(--r));
+  transform-origin: 0 0;
+  transition: none;
+}
+
+@media (max-width: 1279px) {
+  .skillsHead {
+    left: max(20px, calc(50% - 351px));
+  }
+
+  .skillsArea {
+    height: 755px;
+  }
+
+  .skillsStage {
+    scale: 0.65;
+  }
+}
+
+@media (max-width: 1150px) {
+  .sec2Services {
+    padding: 88px 20px 104px;
+  }
+
+  .skillsHead {
+    top: 88px;
+  }
+
+  .skillsStar {
+    top: -6px;
+    width: 16px;
+  }
+}
+
+@media (max-width: 999px) {
+  .skillsHead {
+    left: max(20px, calc(50% - 281px));
+  }
+
+  .skillsArea {
+    margin-top: 70px;
+    height: 604px;
+  }
+
+  .skillsStage {
+    scale: 0.52;
+  }
+}
+
+@media (max-width: 799px) {
+  .skillsHead {
+    left: max(20px, calc(50% - 216px));
+  }
+
+  .skillsArea {
+    margin-top: 90px;
+    height: 464px;
+  }
+
+  .skillsStage {
+    scale: 0.4;
+  }
+}
+
+@media (max-width: 560px) {
+  .sec2Services {
+    padding: 64px 20px 80px;
+  }
+
+  .skillsHead {
+    top: 64px;
+    left: 20px;
+    gap: 6px;
+  }
+
+  .skillsStar {
+    top: -4px;
+    width: 12px;
+  }
+
+  .skillsArea {
+    margin-top: 15px;
+    height: 690px;
+  }
+
+  .skillsStage {
+    width: 640px;
+    height: 1150px;
+    margin-left: -320px;
+    scale: 0.6;
+  }
+
+  .skillsLayer {
+    translate: none;
+  }
+
+  .skillsStroke {
+    scale: 0.5;
+    transform-origin: 0 0;
+  }
+
+  .skillsBack {
+    left: -60px;
+    top: 600px;
+  }
+
+  .skillsFrontPos {
+    left: 104px;
+    top: 643.4px;
+  }
+
+  .skillsDrag {
+    left: var(--px);
+    top: var(--py);
+  }
+
+  .skillsPos {
+    --r: var(--pr);
+  }
+}
+
+@media (max-width: 420px) {
+  .skillsArea {
+    height: 598px;
+  }
+
+  .skillsStage {
+    scale: 0.52;
+  }
+}
