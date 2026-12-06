@@ -11,7 +11,7 @@ const DESKTOP_SCENE = {
   height: 640, 
   fw: 295.9, 
   step: { x: 166, y: -20 }, 
-  stack: { x: 760, y: 60, dx: 34, dy: -6 }, 
+  stack: { x: 1120, y: 60, dx: 34, dy: -6 }, 
   shelf: { top: [-10, 352, 1290, 160], front: [-10, 598, 1290, 412], thick: 30 },
 };
 const LAYOUTS = {
@@ -24,7 +24,7 @@ const LAYOUTS = {
     fw: 201,
     slot: { x: 96, y: 150 },
     step: { x: 150, y: -18 },
-    stack: { x: 96, y: 150, dx: 10, dy: -3 },
+    stack: { x: 330, y: 150, dx: 10, dy: -3 },
     shelf: { top: [-10, 300, 403, 250], front: [-10, 420, 403, 370], thick: 16 },
   },
 };
@@ -32,6 +32,8 @@ const LAYOUTS = {
 const MAX_FOLDERS = 8;
 const PUSH_MS = 900; // shelf slide-in, keep in sync with --push in the css
 const SPREAD_MS = 900; // folders spreading out
+const STACK_STEP = 120; // gap between folders flying into the stack, keep in sync with the css
+const FLY_MS = 650; // one folder's flight into the stack, keep in sync with the css
 const DRAG_START = 6; // px before a press counts as a drag
 
 // ---- Folder drawing (491 × 568)
@@ -50,6 +52,20 @@ const WIN = { x: 29.43, y: 80.26, width: 365.52, height: 315.6, rx: 15, ry: 12 }
 
 function FolderArt({ src }) {
   const id = useId().replace(/[^\w-]/g, ''); // unique ids per folder, safe inside url(#…)
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    setLoaded(false);
+    if (!src) return;
+    const img = new Image();
+    img.onload = () => setLoaded(true);
+    img.src = src;
+    if (img.complete) setLoaded(true);
+    return () => {
+      img.onload = null;
+    };
+  }, [src]);
+
   return (
     <svg className="folder__art" viewBox="0 0 491 568" aria-hidden="true">
       <defs>
@@ -83,7 +99,8 @@ function FolderArt({ src }) {
 
       <g transform={SHEAR}>
         <rect className="folder__win" {...WIN} />
-        {src && (
+        {src && !loaded && <rect className="folder__loading" {...WIN} />}
+        {src && loaded && (
           <image href={src} {...WIN} rx={undefined} ry={undefined} preserveAspectRatio="xMidYMid slice" clipPath={`url(#win${id})`} />
         )}
       </g>
@@ -195,8 +212,9 @@ export default function ShowcaseShelf() {
   useEffect(() => {
     if (!items.length) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const a = setTimeout(() => setPhase('spread'), reduced ? 0 : PUSH_MS + 150);
-    const b = setTimeout(() => setPhase('ready'), reduced ? 0 : PUSH_MS + 150 + SPREAD_MS);
+    const stacked = Math.max(PUSH_MS, (items.length - 1) * STACK_STEP + FLY_MS) + 50;
+    const a = setTimeout(() => setPhase('spread'), reduced ? 0 : stacked);
+    const b = setTimeout(() => setPhase('ready'), reduced ? 0 : stacked + SPREAD_MS);
     return () => {
       clearTimeout(a);
       clearTimeout(b);
@@ -330,6 +348,7 @@ export default function ShowcaseShelf() {
                   '--cy': L.stack.y + i * L.stack.dy,
                   '--o': o,
                   '--i': i,
+                  '--order': n - 1 - i,
                   '--fade': fadeOf(o),
                   zIndex: 50 - Math.round(o * 2), 
                 }}
@@ -359,4 +378,4 @@ export default function ShowcaseShelf() {
       </div>
     </div>
   );
-}
+}

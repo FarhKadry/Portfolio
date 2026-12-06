@@ -15,7 +15,6 @@
   aspect-ratio: 1300 / 28;
 }
 
-/* ---------- Stroke (drawn by GSAP in servicesSec1.jsx) ---------- */
 .servicesStroke {
   position: absolute;
   top: 0;
@@ -25,7 +24,6 @@
   pointer-events: none;
 }
 
-/* the global transition would lag every frame GSAP sets */
 .servicesStroke,
 .servicesStroke * {
   transition: none;

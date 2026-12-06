@@ -49,7 +49,7 @@
   opacity: var(--fade, 1);
   -webkit-tap-highlight-color: transparent;
   -webkit-user-drag: none;
-  animation: folder-in 400ms ease-out both;
+  animation: folder-in 650ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--order) * 120ms) backwards;
   transition: translate 900ms var(--spring) calc(var(--i) * 70ms);
 }
 /* SPREAD ALONG SHELF*/
@@ -65,8 +65,9 @@
 .is-dragging .folder {
   transition: none; /* DRAG */
 }
+/* flies in from past the right edge while the shelf pushes in, back folder first */
 @keyframes folder-in {
-  from { opacity: 0; }
+  from { translate: calc((var(--frame) + 80) * var(--u)) calc(var(--cy) * var(--u)); }
 }
 .is-ready .folder.is-wrapping {
   transition: none;
@@ -148,6 +149,16 @@
 }
 .folder image {
   pointer-events: none;
+}
+
+/* THUMBNAIL LOADING */
+@keyframes folder-flicker {
+  from { opacity: 0.06; }
+  to { opacity: 0.2; }
+}
+.folder__loading {
+  fill: var(--mediumBlack);
+  animation: folder-flicker 1.4s ease-in-out infinite alternate;
 }
 
 .folder__ghost {
@@ -293,7 +304,8 @@
   .showcase__cardInner,
   .showcase__go,
   .showcase__go img { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+  .folder__loading { animation: none; }
   .folder,
   .folder__body,
   .showcase__card { transition: none !important; }
-}
+}

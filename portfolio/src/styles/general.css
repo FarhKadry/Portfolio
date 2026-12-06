@@ -16,7 +16,15 @@
 
 }
 ::-webkit-scrollbar-thumb {
-  background: #FFF4E2;
+  background: var(--accent1Lvl1);
+  border-radius: 5px;
+}
+/* Firefox (no ::-webkit-scrollbar support) */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent1Lvl1) transparent;
+  }
 }
 body{
     position: relative;
@@ -204,4 +212,23 @@ main{
   font-family: "Pacifico", cursive;
   font-weight: 400;
   letter-spacing: -0.03em;
-}
+}
+
+/* ---------- Paragraphs ---------- */
+/* p1: lead text & list items (22px in Figma) · p2: smaller body text (18px) */
+.p1{
+  font-size: 22px;
+  line-height: 1.45;
+}
+.p2{
+  font-size: 18px;
+  line-height: 1.5;
+}
+@media (max-width: 1150px) {
+  .p1{ font-size: 19px; }
+  .p2{ font-size: 16px; }
+}
+@media (max-width: 560px) {
+  .p1{ font-size: 16px; }
+  .p2{ font-size: 15px; }
+}

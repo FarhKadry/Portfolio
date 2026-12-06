@@ -1,4 +1,7 @@
-/* ---------- Layout ---------- */
+/* ---------- Layout ----------
+   The keyboard sits in a fixed-width wrapper on the right; the keyboard itself
+   is wider than its wrapper, so it runs past the right edge of the page and is
+   cut there, like the Figma design. */
 .faqPage {
   padding: 80px 0 140px 100px;
   overflow-x: clip;
@@ -6,18 +9,25 @@
 
 .faqTop {
   display: flex;
-  align-items: center;
-  gap: 24px;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+/* left column: titles, text, then the questions straight underneath */
+.faqCol {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 713px;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ---------- Titles ---------- */
 .faqIntro {
-  flex: 1 1 auto;
-  min-width: 0;
-  max-width: 600px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  max-width: 600px;
 }
 
 /* TITLES */
@@ -50,19 +60,22 @@
   margin-top: 40px;
 }
 
-/* KEYBORD */
+/* KEYBOARD
+   widest viewport: the wrapper keeps a fixed 600px spot at the page's right
+   edge; the 800px keyboard inside overflows it and the page cuts the rest */
 .faqKbWrap {
   --delay: 150ms;
   flex-shrink: 0;
-  width: 800px;
+  width: 600px;
   margin-left: auto;
-  margin-right: -100px;
 }
-/* 
-FAQLIST */
+.faqKbWrap .faqKb {
+  width: 800px;
+}
+
+/* FAQLIST */
 .faqList {
-  max-width: 713px;
-  margin-top: 40px;
+  margin-top: 32px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -103,25 +116,53 @@ FAQLIST */
   }
 }
 
-/* ---------- Small desktop ---------- */
+/* ---------- Small desktop ----------
+   from here down the wrapper itself runs off the right edge */
 @media (max-width: 1300px) {
   .faqPage {
     padding-left: 60px;
+  }
+  .faqTop {
+    gap: 24px;
   }
   .faqKbWrap {
     width: 640px;
     margin-right: -120px;
   }
+  .faqKbWrap .faqKb {
+    width: 100%;
+  }
 }
 
-/* ---------- Tablet ---------- */
+/* ---------- Tablet ----------
+   text beside the keyboard, questions full width underneath */
 @media (max-width: 1150px) {
   .faqPage {
     padding: 40px 40px 100px;
   }
+  .faqTop {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0;
+  }
+  .faqCol {
+    display: contents;
+  }
+  .faqIntro {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
+  }
   .faqKbWrap {
+    order: 2;
     width: 460px;
     margin-right: -170px; /* 40px page padding + 130px cropped */
+  }
+  .faqList {
+    order: 3;
+    flex-basis: 100%;
+    height: 400px;
+    margin-top: 24px;
   }
   .faqTitles {
     gap: 13px;
@@ -134,18 +175,15 @@ FAQLIST */
   .faqLead {
     margin-top: 28px;
   }
-  .faqList {
-    height: 400px;
-  }
 }
 
-/* PHONE */
+/* PHONE
+   titles beside the keyboard; text and questions full width underneath */
 @media (max-width: 560px) {
   .faqPage {
     padding: 24px 16px 80px;
   }
   .faqTop {
-    flex-wrap: wrap;
     gap: 0;
   }
   .faqIntro {
@@ -161,22 +199,23 @@ FAQLIST */
     order: 2;
     width: 250px;
     margin-left: 0;
-    margin-right: -126px; 
+    margin-right: -126px; /* 16px page padding + 110px cropped */
   }
   .faqLead {
     order: 3;
     flex-basis: 100%;
     margin-top: 12px;
   }
+  .faqList {
+    order: 4;
+    height: 360px;
+    gap: 12px;
+    padding-right: 8px;
+    margin-top: 20px;
+  }
   .faqSubStar {
     left: 2px;
     top: -4px;
     width: 12px;
-  }
-  .faqList {
-    height: 360px;
-    gap: 12px;
-    padding-right: 8px;
-    margin-top: 28px;
   }
 }

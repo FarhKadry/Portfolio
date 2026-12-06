@@ -1,11 +1,10 @@
-/* ---------- Card shell ---------- */
 .pcard {
   --card-h: 452px;
   --pad-y: 13px;
   --pad-x: 24px;
-  --curve: 88px;          /* the bar's rounded top-right corner */
+  --curve: 88px; 
   --open-pad: 34px;
-  --arrow-space: 130px;   /* room kept free for the arrow so titles never run under it */
+  --arrow-space: 130px; 
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
 
   display: block;
