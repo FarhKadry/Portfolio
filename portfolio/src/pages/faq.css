@@ -1,0 +1,182 @@
+/* ---------- Layout ---------- */
+.faqPage {
+  padding: 80px 0 140px 100px;
+  overflow-x: clip;
+}
+
+.faqTop {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ---------- Titles ---------- */
+.faqIntro {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* TITLES */
+.faqTitles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+}
+
+.faqSub {
+  --delay: 200ms;
+}
+
+.faqSubStar {
+  --delay: 650ms;
+  position: absolute;
+  left: 3px;
+  top: -6px;
+  width: 19px;
+  pointer-events: none;
+}
+
+.faqHeading {
+  --delay: 350ms;
+}
+
+.faqLead {
+  --delay: 500ms;
+  margin-top: 40px;
+}
+
+/* KEYBORD */
+.faqKbWrap {
+  --delay: 150ms;
+  flex-shrink: 0;
+  width: 800px;
+  margin-left: auto;
+  margin-right: -100px;
+}
+/* 
+FAQLIST */
+.faqList {
+  max-width: 713px;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 440px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 14px 6px 0;
+}
+
+@supports (animation-timeline: view()) {
+  .faqList .faqItem {
+    animation-name: faq-row-in, faq-row-out;
+    animation-duration: auto;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1), cubic-bezier(0.1, 0.9, 0.2, 1);
+    animation-timeline: view(), view();
+    animation-range: entry 0% entry 100%, exit 0% exit 75%;
+  }
+}
+
+.faqList .faqItem {
+  flex-shrink: 0;
+}
+
+@keyframes faq-row-in {
+  from { opacity: 0; transform: translateY(0.6em); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes faq-row-out {
+  from { opacity: 1; transform: none; filter: blur(0); }
+  to { opacity: 0; transform: translateY(-0.6em); filter: blur(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faqList .faqItem {
+    animation: none;
+  }
+}
+
+/* ---------- Small desktop ---------- */
+@media (max-width: 1300px) {
+  .faqPage {
+    padding-left: 60px;
+  }
+  .faqKbWrap {
+    width: 640px;
+    margin-right: -120px;
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1150px) {
+  .faqPage {
+    padding: 40px 40px 100px;
+  }
+  .faqKbWrap {
+    width: 460px;
+    margin-right: -170px; /* 40px page padding + 130px cropped */
+  }
+  .faqTitles {
+    gap: 13px;
+  }
+  .faqSubStar {
+    left: 3px;
+    top: -5px;
+    width: 15px;
+  }
+  .faqLead {
+    margin-top: 28px;
+  }
+  .faqList {
+    height: 400px;
+  }
+}
+
+/* PHONE */
+@media (max-width: 560px) {
+  .faqPage {
+    padding: 24px 16px 80px;
+  }
+  .faqTop {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .faqIntro {
+    display: contents;
+  }
+  .faqTitles {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 10px;
+  }
+  .faqKbWrap {
+    order: 2;
+    width: 250px;
+    margin-left: 0;
+    margin-right: -126px; 
+  }
+  .faqLead {
+    order: 3;
+    flex-basis: 100%;
+    margin-top: 12px;
+  }
+  .faqSubStar {
+    left: 2px;
+    top: -4px;
+    width: 12px;
+  }
+  .faqList {
+    height: 360px;
+    gap: 12px;
+    padding-right: 8px;
+    margin-top: 28px;
+  }
+}

@@ -1,0 +1,20 @@
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3vw, 48px);
+  width: min(1148px, 100% - 2 * clamp(16px, 5vw, 66px));
+  margin-inline: auto;
+  padding: clamp(32px, 4vw, 64px) 0 100px;
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 24px) clamp(14px, 2vw, 33px);
+}
+.projects__grid--list .pcard { --card-h: 320px; }
+
+.projects__note {
+  text-align: center;
+  padding: 40px 0;
+}

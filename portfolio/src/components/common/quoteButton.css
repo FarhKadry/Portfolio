@@ -28,8 +28,6 @@
 .quoteAvatar {
     flex-shrink: 0;
     display: block;
-    width: 58px;
-    height: 58px;
 }
 
 .quoteLabel {

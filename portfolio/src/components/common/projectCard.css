@@ -1,0 +1,241 @@
+/* ---------- Card shell ---------- */
+.pcard {
+  --card-h: 452px;
+  --pad-y: 13px;
+  --pad-x: 24px;
+  --curve: 88px;          /* the bar's rounded top-right corner */
+  --open-pad: 34px;
+  --arrow-space: 130px;   /* room kept free for the arrow so titles never run under it */
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+  display: block;
+  height: var(--card-h);
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  border: 2px solid var(--lightBlack);
+  border-radius: 40px;
+  background: var(--secondaryBg);
+  text-decoration: none;
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+.pcard--wide  { grid-column: span 8; }
+.pcard--big   { grid-column: span 5; }
+.pcard--small { grid-column: span 3; }
+
+.pcard__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease-out;
+}
+.pcard__img--empty {
+  background:
+    radial-gradient(circle at 85% 20%, var(--accent1Lvl2) 0 18%, transparent 18.5%),
+    radial-gradient(circle at 15% 90%, var(--accent2Lvl1) 0 14%, transparent 14.5%),
+    var(--secondaryBg);
+}
+
+/* ---------- The info bar (collapsed = hugs the titles, open = whole card) ---------- */
+.pcard__bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: calc(var(--bar-w, 60%) + var(--pad-x) + var(--curve) * 0.75);
+  max-width: 100%;
+  height: calc(var(--bar-h, 70px) + var(--pad-y) * 2);
+  padding: var(--pad-y) var(--pad-x);
+  overflow: hidden;
+  background: var(--mainBg);
+  border-top-right-radius: var(--curve);
+  transition:
+    width 0.55s var(--ease),
+    height 0.55s var(--ease),
+    padding 0.55s var(--ease),
+    border-radius 0.55s var(--ease);
+}
+
+.pcard__titles {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: max-content;
+  max-width: calc(100cqw - var(--open-pad) - var(--arrow-space));
+}
+.pcard__title {
+  font-size: 31px;
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 96;
+}
+.pcard__desc {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+/* ---------- Hidden until the bar opens ---------- */
+.pcard__arrow {
+  position: absolute;
+  top: var(--open-pad);
+  right: var(--open-pad);
+  font-size: 21px;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.85);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pcard__tags {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 15px;
+  list-style: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.pcard__tag {
+  padding: 8px 16px;
+  font-size: 18px;
+  background: var(--secondaryBg);
+  border: 1px solid var(--lightBlack);
+  border-radius: 53px;
+  white-space: nowrap;
+}
+/* small cards keep their tags to one row */
+.pcard--small .pcard__tag:nth-child(n + 3) { display: none; }
+
+/* slider row takes whatever height is left, so it can only shrink, never overlap */
+.pcard__slides {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 235px;
+  display: flex;
+  gap: 11px;
+}
+.pcard__slide {
+  flex: 0 1 337px;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--secondaryBg);
+  /* hidden below its own bottom edge until the bar has opened */
+  clip-path: inset(100% 0 0 0 round 12px);
+  transition: clip-path 0.25s ease;
+}
+.pcard__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.18);
+  transform-origin: bottom center;
+  transition: transform 0.25s ease;
+}
+/* how many images each card size shows */
+.pcard--big .pcard__slide:nth-child(n + 3),
+.pcard--small .pcard__slide:nth-child(n + 2) { display: none; }
+
+/* ---------- Open state (hover on real pointers, or keyboard focus) ---------- */
+.pcard:focus-visible {
+  outline: 3px solid var(--accent1Lvl1);
+  outline-offset: 4px;
+}
+.pcard:focus-visible .pcard__bar {
+  width: 100%;
+  height: 100%;
+  padding: var(--open-pad);
+  border-top-right-radius: 0;
+}
+.pcard:focus-visible .pcard__arrow,
+.pcard:focus-visible .pcard__tags { opacity: 1; transform: none; }
+.pcard:focus-visible .pcard__slide { clip-path: inset(0 0 0 0 round 12px); }
+.pcard:focus-visible .pcard__slide img { transform: none; }
+
+@media (hover: hover) {
+  .pcard:hover {
+    transform: translateY(-4px);
+    box-shadow: 1px 6px 0 0 #13100D;
+  }
+  .pcard:hover .pcard__img { transform: scale(1.04); }
+  .pcard:hover .pcard__bar {
+    width: 100%;
+    height: 100%;
+    padding: var(--open-pad);
+    border-top-right-radius: 0;
+  }
+
+  /* 1. arrow + tags, once the bar has mostly opened */
+  .pcard:hover .pcard__arrow,
+  .pcard:hover .pcard__tags {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.35s ease 0.35s, transform 0.45s var(--ease) 0.35s;
+  }
+
+  /* 2. images rise in one after another, after the tags */
+  .pcard:hover .pcard__slide {
+    clip-path: inset(0 0 0 0 round 12px);
+    transition: clip-path 0.7s var(--ease) calc(0.6s + var(--i, 0) * 0.14s);
+  }
+  .pcard:hover .pcard__slide img {
+    transform: none;
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) calc(0.6s + var(--i, 0) * 0.14s);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcard,
+  .pcard * { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .pcard {
+    --card-h: 380px;
+    --curve: 70px;
+    --open-pad: 26px;
+    --arrow-space: 115px;
+    border-radius: 32px;
+  }
+  .pcard__title { font-size: 26px; }
+  .pcard__desc { font-size: 17px; }
+  .pcard__tag { padding: 6px 13px; font-size: 15px; }
+  .pcard__tags { gap: 8px 10px; }
+  .pcard__slides { gap: 9px; }
+  .pcard--big .pcard__tag:nth-child(n + 4) { display: none; }
+}
+
+@media (max-width: 700px) {
+  .pcard,
+  .pcard--wide,
+  .pcard--big,
+  .pcard--small {
+    grid-column: 1 / -1;
+    --card-h: 320px;
+    --pad-y: 12px;
+    --pad-x: 18px;
+    --curve: 56px;
+    --open-pad: 20px;
+    --arrow-space: 100px;
+    border-radius: 28px;
+  }
+  .pcard__title { font-size: 22px; }
+  .pcard__desc { font-size: 15px; }
+  .pcard__arrow { font-size: 17px; }
+  .pcard__tag { padding: 5px 11px; font-size: 13px; }
+  .pcard__tag:nth-child(n + 3) { display: none; }
+  .pcard__slides { gap: 8px; }
+  .pcard--big .pcard__slide:nth-child(n + 3),
+  .pcard--wide .pcard__slide:nth-child(n + 3) { display: none; }
+  .pcard--small .pcard__slide:nth-child(2) { display: block; }
+}

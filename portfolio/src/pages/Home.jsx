@@ -8,6 +8,7 @@ import Header from '../components/layout/header';
 import ShowcaseShelf from '../components/sections/showcaseShelf';
 import IntroStatement from '../components/sections/introStatement';
 import Sec3Landing from '../components/sections/sec3Landing';
+import Sec4Process from '../components/sections/sec4Process';
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
       </div>
       <IntroStatement />
       <Sec3Landing />
+      <Sec4Process />
     </main>
     </>
 

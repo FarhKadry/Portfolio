@@ -1,0 +1,116 @@
+/* RetroWindow tuned for this page (variables live in retroWindow.css) */
+.pfilters {
+  --win-bg: var(--secondaryBg);
+}
+.pfilters .window__body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3vw, 42px);
+  padding: clamp(24px, 3vw, 42px) clamp(16px, 2vw, 22px);
+}
+
+/* ---------- Title row ---------- */
+.pfilters__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+/* .subheading (general.css) does the cream fill, stroke and shadow; the P uses .accent */
+.pfilters__title {
+  font-size: clamp(38px, 3vw + 16px, 54px);
+  line-height: 1;
+}
+.pfilters__title .accent {
+  font-size: 1.33em;
+}
+.pfilters__star {
+  position: absolute;
+  left: -0.12em;
+  top: -0.1em;
+  width: 0.6em;
+  z-index: 1;
+  transform: rotate(-12deg);
+}
+
+/* ---------- Search + view toggle ---------- */
+.pfilters__tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pfilters__views { display: flex; }
+.pfilters__view {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--mediumBlack);
+  cursor: pointer;
+}
+.pfilters__view svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.pfilters__view[aria-pressed="true"] {
+  background: #E89CAB;
+  border-color: rgba(194, 31, 91, 0.3);
+}
+
+/* ---------- Category chips ---------- */
+.pfilters__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+}
+.pfilters__chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  font-size: clamp(15px, 0.4vw + 13px, 18px);
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid var(--mediumBlack);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.pfilters__chip[aria-pressed="true"] {
+  background: var(--accent1Lvl2);
+  border-color: var(--lightBlack);
+}
+.pfilters__chip:focus-visible { outline: 2px solid var(--mediumBlack); outline-offset: 2px; }
+.pfilters__check {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (hover: hover) {
+  .pfilters__chip[aria-pressed="false"]:hover { background: var(--thirdBg); }
+}
+
+/* ---------- Phones: search goes full width, chips scroll sideways ---------- */
+@media (max-width: 700px) {
+  .pfilters__tools { width: 100%; }
+  .pfilters__tools .searchBar { --open-w: 100%; flex: 1; }
+  .pfilters__views { display: none; } /* one column on phones anyway */
+  .pfilters__chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 calc(-1 * clamp(16px, 2vw, 22px));
+    padding: 0 clamp(16px, 2vw, 22px) 6px;
+    scrollbar-width: none;
+  }
+  .pfilters__chips::-webkit-scrollbar { display: none; }
+}

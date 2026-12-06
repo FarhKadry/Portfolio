@@ -1,0 +1,222 @@
+.sec4 {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  aspect-ratio: 1280 / 3200;
+  container-type: inline-size;
+}
+
+.sec4,
+.sec4 * {
+  transition: none;
+}
+
+.sec4__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sec4__line {
+  fill: none;
+  stroke: var(--accent1Lvl1);
+  stroke-width: 110;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+}
+.sec4__head {
+  position: absolute;
+  left: 5%;
+  top: 2.2%;
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqw;
+  z-index: 2;
+}
+
+/* heading + subheading sizes come from the shared .heading / .subheading in general.css */
+.sec4__heading {
+  line-height: 0.95;
+}
+
+.sec4__heading .w {
+  display: inline-block;
+}
+
+.sec4__word {
+  margin-right: 0.45em;
+}
+
+.sec4__star {
+  position: absolute;
+  right: -0.62em;
+  top: -0.42em;
+  width: 0.62em;
+  rotate: 18deg;
+  pointer-events: none;
+}
+
+.sec4__lead {
+  font-size: 1.5cqw;
+  font-weight: 500;
+  line-height: 1.5;
+  max-width: 34ch;
+  color: var(--mediumBlack);
+}
+
+.sec4__stack {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.sec4__stack--a {
+  left: 5%;
+  width: 39%;
+  top: 16.25%;
+  height: 35.625%;
+}
+
+.sec4__stack--b {
+  left: 55%;
+  width: 40%;
+  top: 55%;
+  height: 41.25%;
+}
+
+.sec4__step {
+  position: sticky;
+  top: calc(14vh + var(--i) * 2.2cqw);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1cqw;
+  padding: 2.4cqw;
+  border: 3px solid var(--mediumBlack);
+  border-radius: 2.2cqw;
+  box-shadow: 0.7cqw 0.8cqw 0 var(--mediumBlack);
+  transform-origin: 50% 0;
+}
+
+.sec4__step--yellow { background: var(--extraAccent); }
+.sec4__step--teal { background: var(--accent2Lvl1); }
+.sec4__step--pink { background: var(--accent1Lvl2); }
+.sec4__step--cream { background: var(--thirdBg); }
+
+.sec4__stepTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.2cqw;
+}
+
+.sec4__num {
+  font-size: 6.8cqw;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--thirdBg);
+  -webkit-text-stroke: 0.045em var(--mediumBlack);
+  paint-order: stroke fill;
+  text-shadow: 0 0.08em 0 var(--mediumBlack);
+}
+
+.sec4__badge {
+  width: 5.6cqw;
+  height: 5.6cqw;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--thirdBg);
+  border: 2.5px solid var(--mediumBlack);
+  box-shadow: 0.25cqw 0.3cqw 0 var(--mediumBlack);
+  rotate: 8deg;
+}
+
+.sec4__badge img {
+  width: 62%;
+}
+
+.sec4__title {
+  font-size: 2.9cqw;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--mediumBlack);
+}
+
+.sec4__text {
+  font-size: 1.45cqw;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--mediumBlack);
+}
+
+.sec4__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6cqw;
+  margin-top: 0.4cqw;
+  padding: 0;
+  list-style: none;
+}
+
+.sec4__chips li {
+  font-size: 1.15cqw;
+  font-weight: 600;
+  padding: 0.45cqw 1cqw;
+  border-radius: 999px;
+  background: var(--thirdBg);
+  border: 1.5px solid var(--mediumBlack);
+  color: var(--mediumBlack);
+}
+
+.sec4__step--cream .sec4__chips li {
+  background: var(--secondaryBg);
+}
+
+/* ---------- Phones: plain stacked column, stroke hidden ---------- */
+@media (max-width: 540px) {
+  .sec4 {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 40px 20px 80px;
+  }
+
+  .sec4__svg {
+    display: none;
+  }
+
+  .sec4__head,
+  .sec4__stack {
+    position: static;
+    width: 100%;
+    height: auto;
+    gap: 28px;
+  }
+
+  .sec4__lead { font-size: 16px; }
+
+  .sec4__step {
+    position: static;
+    padding: 22px;
+    gap: 10px;
+    border-radius: 22px;
+    box-shadow: 6px 7px 0 var(--mediumBlack);
+  }
+
+  .sec4__num { font-size: 64px; }
+  .sec4__title { font-size: 28px; }
+  .sec4__text { font-size: 16px; }
+  .sec4__badge { width: 60px; height: 60px; }
+  .sec4__chips { gap: 8px; }
+  .sec4__chips li { font-size: 13px; padding: 5px 12px; }
+}
