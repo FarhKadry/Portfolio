@@ -1,0 +1,21 @@
+.face {
+  position: relative;
+  width: 192px;
+  aspect-ratio: 191 / 101;
+}
+
+.face svg {
+  position: absolute;
+  height: auto;
+  transition: none;
+}
+
+.face__brow--left { left: 11.07%; top: 1.6%; width: 25.55%; }
+.face__brow--right { left: 64.33%; top: 1.67%; width: 25.55%; }
+.face__eye--left { left: 0; top: 33.98%; width: 40.15%; }
+.face__eye--right { left: 60.36%; top: 34.94%; width: 40.15%; }
+.face__nose { left: 43.43%; top: 47.72%; width: 16.16%; }
+
+@media (max-width: 560px) {
+  .face { width: 140px; }
+}

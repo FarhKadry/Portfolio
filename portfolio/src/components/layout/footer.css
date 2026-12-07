@@ -1,0 +1,222 @@
+/* The wrapper is taller than the screen: once the footer reaches the top it sticks
+   there for the extra 60vh, which is the scroll that draws the ellipse. */
+.footerWrap {
+  height: 160vh;
+}
+
+.footer {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  /* room for the ellipse above the content: the art scales with the width, so this does too
+     (keeps the stroke off the title on short screens) */
+  padding-top: 26vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: var(--mainBg);
+  container-type: inline-size;
+}
+
+/* ---------- Dome + ellipse ---------- */
+.footer__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.footer__art * {
+  transition: none;
+}
+
+.footer__dome {
+  fill: var(--secondaryBg);
+}
+
+.footer__stroke {
+  fill: none;
+  stroke: var(--accent1Lvl1);
+  stroke-width: 160;
+  stroke-linecap: round;
+  stroke-dasharray: 107 107;
+}
+
+/* drawn: the bumps keep running around the ellipse */
+.footer.is-drawn .footer__stroke {
+  animation: footer-run 1.6s linear infinite;
+}
+
+@keyframes footer-run {
+  to { stroke-dashoffset: -214; }
+}
+
+/* ---------- Content ---------- */
+.footer__content {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 58px;
+  width: min(1082px, 100% - 40px);
+  margin: 0 auto;
+  padding-bottom: 50px;
+}
+
+.footer__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.footer__brand {
+  width: 438px; /* + the 40px gap = Figma's 478px column */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 29px;
+}
+
+.footer__title {
+  font-size: 62px;
+}
+
+.footer__title .w {
+  display: inline-block;
+  transition: none;
+}
+
+.footer__links {
+  display: flex;
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 209px;
+}
+
+.footer__heading {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--lightBlack);
+}
+
+.footer__col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+}
+
+.footer__col a {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--lightBlack);
+  text-decoration: none;
+  transition: translate 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* pink underline grows in under the link */
+.footer__col a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent1Lvl1);
+  transition: width 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer__col a:hover,
+.footer__col a:focus-visible {
+  translate: 0 -3px;
+}
+
+.footer__col a:hover::after,
+.footer__col a:focus-visible::after {
+  width: 100%;
+}
+
+.footer__copy {
+  font-size: 14px;
+  text-align: center;
+  color: var(--lightBlack);
+}
+
+/* ---------- Stickers ---------- */
+/* same scale as the launch screen: --u = 1 design px of the layout's frame width */
+.footer__stickers {
+  --u: calc(100cqw / 1280);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.footer__stickers .sticker {
+  pointer-events: auto;
+}
+
+/* keep in sync with QUERIES in launch/scale.js */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .footer__stickers { --u: calc(100cqw / 600); }
+}
+
+@media (max-width: 600px) {
+  .footer__stickers { --u: calc(100cqw / 393); }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .footer__row {
+    flex-direction: column;
+  }
+
+  .footer__brand {
+    width: auto;
+  }
+
+  .footer__title {
+    font-size: 48px;
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 560px) {
+  .footer__content {
+    gap: 40px;
+    padding-bottom: 32px;
+  }
+
+  .footer__title {
+    font-size: 40px;
+  }
+
+  .footer__links {
+    width: 100%;
+  }
+
+  .footer__col {
+    flex: 1;
+    width: auto;
+    gap: 16px;
+  }
+
+  .footer__heading {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer.is-drawn .footer__stroke {
+    animation: none;
+  }
+}

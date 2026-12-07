@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { SCENES, u } from './scale';
 import { playSound } from '../utils/sounds';
+import './sticker.css';
 
 let topZ = 20; // the last sticker you touch goes on top
 
@@ -11,8 +12,9 @@ const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 // peel: where the bottom-right corner folds, measured as x + y in design px.
 // Smaller = bigger peel. peeled: start with the corner already lifted;
 // otherwise the sticker lies flat and only peels on hover and while dragging.
-export default function Sticker({ src, label, x, y, width, height, peel, peeled = false, layout = 'desktop', delay = 0 }) {
-  const { w: SCENE_W, h: SCENE_H } = SCENES[layout];
+// bounds: { w, h } in design px to keep it inside, if the scene isn't one of the launch frames.
+export default function Sticker({ src, label, x, y, width, height, peel, peeled = false, layout = 'desktop', delay = 0, bounds }) {
+  const { w: SCENE_W, h: SCENE_H } = bounds || SCENES[layout];
   const [pos, setPos] = useState({ x, y });
   const [z, setZ] = useState(topZ);
   const [dragging, setDragging] = useState(false);

@@ -11,9 +11,10 @@ const PLACEHOLDER = [
 ];
 const PHONE = '(max-width: 600px)';
 
-export default function Sidebar({ delay = 0 }) {
+// startClosed: begin tucked away (it still slides out when you scroll up or click it)
+export default function Sidebar({ delay = 0, startClosed = false }) {
   const [items, setItems] = useState(PLACEHOLDER);
-  const [open, setOpen] = useState(() => !window.matchMedia(PHONE).matches);
+  const [open, setOpen] = useState(() => !startClosed && !window.matchMedia(PHONE).matches);
   const lastY = useRef(window.scrollY);
 
   useEffect(() => {

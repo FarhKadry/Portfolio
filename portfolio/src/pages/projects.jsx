@@ -5,6 +5,7 @@ import './../styles/root.css';
 import './../styles/animations.css';
 import { supabase } from '../utils/supabase';
 import Header from '../components/layout/header';
+import Footer from '../components/layout/footer';
 import Sidebar from './../components/layout/Sidebar';
 import ProjectFilters from '../components/common/projectFilters';
 import ProjectCard from '../components/common/projectCard';
@@ -118,6 +119,7 @@ export default function Projects() {
 
         <Pagination page={page} total={totalPages} onChange={changePage} />
       </main>
+      <Footer />
     </>
   );
 }

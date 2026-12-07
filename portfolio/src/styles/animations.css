@@ -303,3 +303,26 @@
     animation: none;
   }
 }
+
+/* ---------- Letters in (hero title) ----------
+   Each character rises in on its own. Wrap each word in .charWord so a word never breaks
+   apart; set --delay on the parent and --i on each letter (see Home.jsx). */
+.charWord {
+  display: inline-block;
+  white-space: nowrap;
+}
+.charIn {
+  display: inline-block;
+  animation: char-in 600ms var(--spring) calc(var(--delay, 0ms) + var(--i, 0) * var(--stagger, 30ms)) both;
+}
+@keyframes char-in {
+  0% { opacity: 0; transform: translateY(0.5em) rotate(8deg) scale(0.7); filter: blur(4px); }
+  40% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charIn {
+    animation: none;
+  }
+}

@@ -1,5 +1,6 @@
 import React from 'react';
 import Header from '../components/layout/header';
+import Footer from '../components/layout/footer';
 import Sidebar from '../components/layout/Sidebar';
 import Button from '../components/common/button';
 import CvSection from '../components/common/cvSection';
@@ -73,6 +74,7 @@ const Cv = () => {
             </CvSection>
         </article>
     </main>
+    <Footer />
     </> );
 }
 

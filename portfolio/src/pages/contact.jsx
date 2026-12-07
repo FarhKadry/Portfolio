@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Header from '../components/layout/header';
+import Footer from '../components/layout/footer';
 import Sidebar from '../components/layout/Sidebar';
 import Avatar from '../components/common/Avatar';
 import RetroWindow from '../components/common/RetroWindow';
@@ -192,6 +193,7 @@ const Contact = () => {
             <img className="contactSmiley" src={smiley} alt="" />
         </div>
     </main>
+    <Footer />
     </> );
 }
 

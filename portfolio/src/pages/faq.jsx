@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Header from '../components/layout/header';
+import Footer from '../components/layout/footer';
 import Sidebar from '../components/layout/Sidebar';
 import Heading from '../components/common/heading';
 import Subheading from '../components/common/subheading';
@@ -92,6 +93,7 @@ const Faq = () => {
             </div>
         </div>
     </main>
+    <Footer />
     </> );
 }
 

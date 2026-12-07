@@ -1,0 +1,91 @@
+.testiCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 456px;
+  aspect-ratio: 893 / 419;
+    padding: 25px 16px 25px 60px;
+  background: url("../../assets/testimonialBubble02.png") 0 0 / 100% 100% no-repeat;
+  transform-origin: 0 100%;
+}
+
+.testiCard--right {
+  width: 372px;
+  aspect-ratio: 722 / 467;
+    padding: 25px 60px 25px 16px;
+  
+  background-image: url("../../assets/testimonialBubble01.png");
+  transform-origin: 100% 100%;
+}
+
+.testiCard__top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.testiCard__person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.testiCard__pfp {
+  width: 40px;
+}
+.testiCard--left .testiCard__quote {
+  right: 46px
+}
+.testiCard__name {
+  font-size: 22px;
+}
+
+.testiCard__role {
+  font-size: 11px;
+}
+
+.testiCard__text {
+  font-size: 14px;
+  opacity: 0.8;
+  font-family: DM Sans, sans-serif;
+}
+
+.testiCard__quote {
+  height: 0.36em;
+  font-size: 178px;
+  line-height: 0.818;
+  letter-spacing: -0.12em;
+  right: 30px;
+  text-shadow: 0 4px 0 var(--mediumBlack);
+}
+
+@media (max-width: 900px) {
+  .testiCard,
+  .testiCard--right {
+    width: 420px;
+    max-width: 100%;
+    aspect-ratio: 722 / 467;
+    padding: 25px 60px 25px 16px;
+    background-image: url("../../assets/testimonialBubble01.png");
+    transform-origin: 100% 100%;
+  }
+
+  .testiCard--left .testiCard__quote {
+    right: 30px;
+  }
+}
+
+@media (max-width: 560px) {
+  .testiCard,
+  .testiCard--right {
+    width: 100%;
+    aspect-ratio: auto;
+    gap: 12px;
+  }
+
+  .testiCard,
+  .testiCard--right { padding: 26px 50px 60px 20px; }
+
+  .testiCard__name { font-size: 18px; }
+  .testiCard__text { font-size: 13px; }
+  .testiCard__quote { font-size: 130px; }
+}

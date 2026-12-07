@@ -30,10 +30,12 @@ const LAYOUTS = {
 };
 
 const MAX_FOLDERS = 8;
-const PUSH_MS = 900; // shelf slide-in, keep in sync with --push in the css
-const SPREAD_MS = 900; // folders spreading out
-const STACK_STEP = 120; // gap between folders flying into the stack, keep in sync with the css
-const FLY_MS = 650; // one folder's flight into the stack, keep in sync with the css
+// Intro: waits for the hero title, gathers in ~450ms, then spreads out over 850ms
+const START_MS = 900; // the hero title finishes animating, keep in sync with --start in the css
+const PUSH_MS = 450; // shelf slide-in, keep in sync with --push in the css
+const SPREAD_MS = 850; // one folder's spread, keep in sync with the css (each starts the moment it lands)
+const STACK_STEP = 30; // gap between folders flying into the stack, keep in sync with the css
+const FLY_MS = 260; // one folder's flight into the stack, keep in sync with the css
 const DRAG_START = 6; // px before a press counts as a drag
 
 // ---- Folder drawing (491 × 568)
@@ -173,6 +175,7 @@ export default function ShowcaseShelf() {
   const [pos, setPos] = useState(0); 
   const [drag, setDrag] = useState(0); 
   const [hovered, setHovered] = useState(null); 
+  const [landed, setLanded] = useState(() => new Set()); // folders that finished flying in
 
   const stageRef = useRef(null);
   const cardRef = useRef(null);
@@ -212,7 +215,7 @@ export default function ShowcaseShelf() {
   useEffect(() => {
     if (!items.length) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const stacked = Math.max(PUSH_MS, (items.length - 1) * STACK_STEP + FLY_MS) + 50;
+    const stacked = START_MS + Math.max(PUSH_MS, (items.length - 1) * STACK_STEP + FLY_MS);
     const a = setTimeout(() => setPhase('spread'), reduced ? 0 : stacked);
     const b = setTimeout(() => setPhase('ready'), reduced ? 0 : stacked + SPREAD_MS);
     return () => {
@@ -227,7 +230,7 @@ export default function ShowcaseShelf() {
 
   const spotOf = (i, at = pos + drag) =>
     hoverMode ? mod(i - at + 0.5, n) - 0.5 : mod(i - at + n / 2, n) - n / 2;
-  // desktop: every folder sits on the shelf; only the one wrapping around fades at the ends while dragging
+  // DESKTOP
   const fadeOf = (o) =>
     hoverMode ? clamp01(Math.min(2 * (o + 0.5), 2 * (n - 0.5 - o))) : clamp01(n / 2 - Math.abs(o));
 
@@ -344,7 +347,7 @@ export default function ShowcaseShelf() {
                 key={it.id}
                 to={it.link}
                 draggable={false}
-                className={`folder ${isUp ? (hoverMode ? 'is-raised' : 'is-active') : ''} ${wrapped ? 'is-wrapping' : ''}`}
+                className={`folder ${landed.has(it.id) ? 'is-landed' : ''} ${isUp ? (hoverMode ? 'is-raised' : 'is-active') : ''} ${wrapped ? 'is-wrapping' : ''}`}
                 style={{
                   '--cx': L.stack.x + i * L.stack.dx,
                   '--cy': L.stack.y + i * L.stack.dy,
@@ -359,6 +362,10 @@ export default function ShowcaseShelf() {
                 onPointerEnter={(e) => onFolderEnter(i, e)}
                 onPointerLeave={(e) => onFolderLeave(i, e)}
                 onClick={(e) => onFolderClick(i, e)}
+                // the moment a folder lands on the stack it carries straight on into its spot
+                onAnimationEnd={(e) => {
+                  if (e.target === e.currentTarget && e.animationName === 'folder-in') setLanded((s) => new Set(s).add(it.id));
+                }}
               >
                 <FolderGhost />
                 <div className="folder__body">
@@ -380,4 +387,4 @@ export default function ShowcaseShelf() {
       </div>
     </div>
   );
-}
+}
