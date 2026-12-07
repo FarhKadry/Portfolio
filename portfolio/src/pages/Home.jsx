@@ -15,7 +15,7 @@ export default function Home() {
 
     <>
     <Header />
-    <main >
+    <main className="page">
       <Sidebar />
       <div className="home__hero">
       <h1 className="home__title floatIn text_extraBold font_mainBg text_strokeEm text_shadowEm text_alignCenter lineHeight1">

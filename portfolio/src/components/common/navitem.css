@@ -8,7 +8,7 @@
     overflow: hidden;
     display: flex;
     width: 119px;
-    border-right: 3px solid var(--nav-ink);
+    border-right: 2px solid var(--nav-ink);
 }
 .headerNav .navLink {
     display: flex;

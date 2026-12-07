@@ -154,8 +154,9 @@ h6{
 .beneath{
   z-index: -1;
 }
-main{
-  margin-top: 80px
+/* ---------- Page spacing: same gap under the header on every page ---------- */
+.page {
+  margin-top: 40px;
 }
 /* ---------- Headings ----------*/
 .heading,

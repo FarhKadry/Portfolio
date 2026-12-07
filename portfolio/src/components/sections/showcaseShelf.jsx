@@ -8,15 +8,15 @@ import './showcaseShelf.css';
 
 const DESKTOP_SCENE = {
   frame: 1280,
-  height: 640, 
-  fw: 295.9, 
-  step: { x: 166, y: -20 }, 
-  stack: { x: 1120, y: 60, dx: 34, dy: -6 }, 
-  shelf: { top: [-10, 352, 1290, 160], front: [-10, 598, 1290, 412], thick: 30 },
+  height: 580,
+  fw: 272,
+  step: { x: 150, y: -18 },
+  stack: { x: 1130, y: 28, dx: 34, dy: -6 },
+  shelf: { top: [-10, 292, 1290, 100], front: [-10, 538, 1290, 352], thick: 30 },
 };
 const LAYOUTS = {
-  desktop: { ...DESKTOP_SCENE, mode: 'hover', slot: { x: 52, y: 139.5 } },
-  tablet: { ...DESKTOP_SCENE, mode: 'touch', slot: { x: 550.7, y: 79.5 } }, 
+  desktop: { ...DESKTOP_SCENE, mode: 'hover', slot: { x: 52, y: 107 } },
+  tablet: { ...DESKTOP_SCENE, mode: 'touch', slot: { x: 562.7, y: 47 } },
   phone: {
     mode: 'touch',
     frame: 393,
@@ -226,8 +226,10 @@ export default function ShowcaseShelf() {
 
 
   const spotOf = (i, at = pos + drag) =>
-    hoverMode ? mod(i - at + 1, n) - 1 : mod(i - at + n / 2, n) - n / 2;
-  const fadeOf = (o) => (hoverMode ? clamp01(o + 1) : clamp01(n / 2 - Math.abs(o)));
+    hoverMode ? mod(i - at + 0.5, n) - 0.5 : mod(i - at + n / 2, n) - n / 2;
+  // desktop: every folder sits on the shelf; only the one wrapping around fades at the ends while dragging
+  const fadeOf = (o) =>
+    hoverMode ? clamp01(Math.min(2 * (o + 0.5), 2 * (n - 0.5 - o))) : clamp01(n / 2 - Math.abs(o));
 
   const onPointerDown = (e) => {
     if (phase !== 'ready' || e.button > 0) return;

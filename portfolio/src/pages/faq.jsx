@@ -44,7 +44,7 @@ const Faq = () => {
 
     return ( <>
     <Header />
-    <main className="faqPage">
+    <main className="page faqPage">
         <Sidebar />
 
         {/* left: titles, text and questions · right: keyboard */}

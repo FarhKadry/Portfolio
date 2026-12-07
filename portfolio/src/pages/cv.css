@@ -1,5 +1,5 @@
 .cvPage {
-  padding: 60px 100px 140px;
+  padding: 0 100px 140px;
 }
 
 /* ---------- Buttons ---------- */
@@ -29,7 +29,7 @@
 /* TABLET */
 @media (max-width: 1150px) {
   .cvPage {
-    padding: 40px 40px 100px;
+    padding: 0 40px 100px;
   }
   .cvSheet {
     margin-top: 36px;
@@ -39,7 +39,7 @@
 /* PHONE */
 @media (max-width: 560px) {
   .cvPage {
-    padding: 24px 16px 80px;
+    padding: 0 16px 80px;
   }
   .cvActions {
     gap: 12px;

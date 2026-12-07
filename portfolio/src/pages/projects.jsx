@@ -86,7 +86,7 @@ export default function Projects() {
   return (
     <>
       <Header />
-      <main className="projects">
+      <main className="page projects">
         <Sidebar />
 
         <ProjectFilters

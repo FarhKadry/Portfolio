@@ -42,7 +42,7 @@ const languages = ['Arabic — Native', 'English — C2 Fluent', 'French — B2'
 const Cv = () => {
     return ( <>
     <Header />
-    <main className="cvPage">
+    <main className="page cvPage">
         <Sidebar />
 
         <div className="cvActions">

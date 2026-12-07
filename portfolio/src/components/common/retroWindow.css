@@ -1,4 +1,3 @@
-/* Override these variables on the element (or a parent class) to size it. */
 .window {
   --win-bg: var(--accent2Lvl1, #06B8BA);
   --win-border: 1px;

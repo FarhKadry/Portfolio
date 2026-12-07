@@ -1,5 +1,5 @@
 .contactPage {
-  padding: 76px 100px 140px;
+  padding: 0 100px 140px;
 }
 
 /* ---------- Intro ---------- */
@@ -230,7 +230,7 @@ fieldset.field > legend {
 /* TABLET */
 @media (max-width: 1150px) {
   .contactPage {
-    padding: 48px 40px 100px;
+    padding: 0 40px 100px;
   }
   .contactIntro {
     align-items: center;
@@ -257,7 +257,7 @@ fieldset.field > legend {
 /* PHONE */
 @media (max-width: 560px) {
   .contactPage {
-    padding: 28px 16px 80px;
+    padding: 0 16px 80px;
   }
   .contactIntro {
     flex-direction: column;

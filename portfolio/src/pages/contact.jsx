@@ -73,7 +73,7 @@ const Contact = () => {
 
     return ( <>
     <Header />
-    <main className="contactPage">
+    <main className="page contactPage">
         <Sidebar />
 
         {/* ---------- Intro ---------- */}

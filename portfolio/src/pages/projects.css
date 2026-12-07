@@ -4,7 +4,7 @@
   gap: clamp(28px, 3vw, 48px);
   width: min(1148px, 100% - 2 * clamp(16px, 5vw, 66px));
   margin-inline: auto;
-  padding: clamp(32px, 4vw, 64px) 0 100px;
+  padding: 0 0 100px;
 }
 
 .projects__grid {
