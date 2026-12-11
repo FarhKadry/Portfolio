@@ -1,0 +1,70 @@
+.walk {
+  width: 100%;
+  aspect-ratio: 1124 / 587;
+  container-type: inline-size;
+}
+.walk__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.walk__screen {
+  position: absolute;
+  left: 3.779%;
+  top: 7.675%;
+  width: 91.993%;
+  height: 70.187%;
+  border-radius: 2.847cqw;
+  overflow: hidden;
+  background: #000;
+}
+.walk__screen iframe,
+.flow iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.flow {
+  width: 100%;
+  aspect-ratio: 1117 / 556;
+  border: 2px solid #4B4848;
+  border-radius: 42px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: -4.4px 28px 0 var(--lightBlack);
+}
+
+.walk.reveal,
+.flow.reveal {
+  clip-path: inset(100% -10px -40px -10px);
+  transition: none;
+}
+.walk.reveal.isIn,
+.flow.reveal.isIn {
+  animation: window-rise 700ms var(--imgEase) both;
+}
+@keyframes window-rise {
+  from { clip-path: inset(100% -10px -40px -10px); }
+  to { clip-path: inset(0 -10px -40px -10px); }
+}
+
+@media (max-width: 1150px) {
+  .flow { border-radius: 32px; }
+}
+@media (max-width: 560px) {
+  .flow {
+    border-radius: 22px;
+    aspect-ratio: 4 / 3;
+    box-shadow: -3px 16px 0 var(--lightBlack);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walk.reveal,
+  .flow.reveal { clip-path: none; }
+}

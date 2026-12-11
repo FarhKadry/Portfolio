@@ -41,6 +41,10 @@
 .window__dot--pink { background: var(--accent1Lvl2, #F4538A); }
 .window__dot--green { background: #78EB7B; }
 .window__dot--yellow { background: var(--extraAccent, #F5DD61); }
+.window__slot {
+  margin-left: auto;
+  min-width: 0;
+}
 .window__body {
   flex: 1;
   min-height: 0;

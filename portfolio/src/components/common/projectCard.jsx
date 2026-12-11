@@ -1,14 +1,28 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ArrowButton from './arrowButton';
 import './projectCard.css';
 
-export default function ProjectCard({ project, size = 'wide' }) {
+export default function ProjectCard({ project, size = 'wide', order = 0 }) {
   const { projectID, title, description, thumbnail, tags = [], slides = [] } = project;
   const cardRef = useRef(null);
   const titlesRef = useRef(null);
   const [imgOk, setImgOk] = useState(Boolean(thumbnail));
   const [wantSlides, setWantSlides] = useState(false);
+  const [isIn, setIsIn] = useState(false);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setIsIn(true);
+        io.disconnect();
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(cardRef.current);
+    return () => io.disconnect();
+  }, []);
 
   useLayoutEffect(() => {
     const card = cardRef.current;
@@ -29,7 +43,8 @@ export default function ProjectCard({ project, size = 'wide' }) {
     <Link
       ref={cardRef}
       to={`/projects/${projectID}`}
-      className={`pcard pcard--${size} arrowBtn_trigger`}
+      className={`pcard pcard--${size} arrowBtn_trigger ${isIn ? 'isIn' : ''}`}
+      style={{ '--order': order }}
       aria-label={`${title}: ${description || 'view project'}`}
       onPointerEnter={loadSlides}
       onFocus={loadSlides}

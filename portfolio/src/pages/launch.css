@@ -28,7 +28,7 @@
 
 /* Tablet: the flip phone's top half, widened to tablet proportions (600 × 860).
    Fills the width on portrait tablets. Keep in sync with QUERIES in scale.js. */
-@media (min-width: 601px) and (max-width: 1024px) {
+@media (min-width: 601px) and (max-width: 1024px) and (orientation: portrait) {
   .launch {
     align-items: center;
   }
@@ -54,6 +54,10 @@
 
 .launch__scene > * {
   position: absolute;
+}
+
+.launch.isReady {
+  cursor: pointer;
 }
 
 /* ---------- Device ---------- */

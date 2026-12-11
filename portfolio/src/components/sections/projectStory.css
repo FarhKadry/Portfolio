@@ -1,0 +1,121 @@
+.pstory {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+  margin: 110px 100px 0 103px;
+}
+.pstory--simple {
+  gap: 80px;
+  margin: 100px 100px 0 103px;
+}
+
+.pblock {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pblock--embed {
+  gap: 50px;
+}
+.pblock--embed .dheading + .pblock__body {
+  margin-top: -34px;
+}
+
+.pblock--side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+.pblock--side.isLeft .pblock__media {
+  order: -1;
+}
+.pblock--compare {
+  grid-template-columns: minmax(0, 631fr) minmax(0, 431fr);
+  gap: 18px;
+  align-items: start;
+}
+.pblock--compare.isLeft {
+  grid-template-columns: minmax(0, 529fr) minmax(0, 489fr);
+  gap: 64px;
+  align-items: center;
+}
+.pblock__text,
+.pblock__media {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pblock__media {
+  gap: 24px;
+}
+
+.mimg {
+  overflow: hidden;
+  transition: none;
+}
+.mimg > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mimg.isFramed {
+  border: 1px solid var(--lightBlack);
+  border-radius: 30px;
+}
+.mimg.reveal {
+  clip-path: inset(100% 0 0 0);
+}
+.mimg.reveal.isIn {
+  animation: img-rise 700ms var(--imgEase) both;
+}
+.mimg.reveal.isIn > img {
+  transform-origin: bottom center;
+  animation: img-settle 800ms var(--imgEaseOut) both;
+}
+
+.wide {
+  display: block;
+  margin-top: 12px;
+}
+.wide--two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.mcaption {
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 1150px) {
+  .pstory { margin: 80px 40px 0; gap: 90px; }
+  .pstory--simple { margin: 60px 40px 0; gap: 60px; }
+  .pblock--side,
+  .pblock--compare,
+  .pblock--compare.isLeft { gap: 28px; }
+}
+
+@media (max-width: 760px) {
+  .pblock--side,
+  .pblock--compare,
+  .pblock--compare.isLeft { grid-template-columns: minmax(0, 1fr); }
+  .pblock--side.isLeft .pblock__media { order: 0; }
+}
+
+@media (max-width: 560px) {
+  .pstory { margin: 56px 16px 0; gap: 64px; }
+  .pstory--simple { margin: 40px 16px 0; gap: 44px; }
+  .pblock--embed { gap: 28px; }
+  .pblock--embed .dheading + .pblock__body { margin-top: -12px; }
+  .wide--two { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .mimg.isFramed { border-radius: 20px; }
+  .mcaption { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mimg.reveal { clip-path: none; }
+}

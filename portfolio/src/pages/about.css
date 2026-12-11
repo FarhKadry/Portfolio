@@ -1,0 +1,691 @@
+/* ================= About ================= */
+
+.aboutStroke {
+  fill: none;
+  stroke: var(--accent1Lvl1);
+  stroke-width: 163;
+  stroke-linecap: round;
+  stroke-dasharray: 107 107;
+}
+
+.aboutHero__art *,
+.aboutCurious__art * {
+  transition: none;
+}
+
+@media (min-width: 561px) {
+  .aboutBtn {
+    font-size: 18px;
+  }
+
+  .aboutCurious__actions .btn1 {
+    font-size: 19px;
+  }
+}
+
+.aboutBtn--light {
+  background: var(--mainBg);
+}
+
+/* ---------- Hero ---------- */
+.aboutHero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  width: min(1132px, 100% - 40px);
+  margin: 0 auto;
+  padding: 63px 0 200px;
+}
+
+.aboutHero__art {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: auto;
+  margin-top: calc(-215 / 1280 * 100vw);
+  translate: -50% 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.aboutHero__text {
+  z-index: 1;
+  flex: 0 1 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.aboutHero__kicker {
+  font-size: 64px;
+  font-weight: 700;
+}
+
+.aboutHero__kickerStar {
+  position: absolute;
+  left: -11px;
+  top: -7px;
+  width: 31.5px;
+  rotate: -12deg;
+}
+
+.aboutHero__title {
+  margin-top: 8px;
+  font-size: 95px;
+  line-height: 0.818;
+}
+
+.aboutHero__bio {
+  max-width: 614px;
+  margin-top: 45px;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--mediumBlack);
+}
+
+.aboutHero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 32px;
+  margin-top: 48px;
+}
+
+.aboutHero__resume {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mediumBlack);
+}
+
+.aboutHero__resume:hover,
+.aboutHero__resume:focus-visible {
+  color: var(--accent1Lvl1);
+}
+
+.aboutHero__portrait {
+  z-index: 1;
+  flex: none;
+  margin: -40px 30px 0 0;
+}
+
+/* ---------- Experience ---------- */
+.aboutExp {
+  padding: 10px 0 47px;
+  overflow: hidden;
+  background: var(--accent1Lvl1);
+}
+
+.aboutExp__marquee {
+  display: flex;
+  gap: 38px;
+  width: max-content;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 81px;
+  letter-spacing: -0.03em;
+  color: var(--lightBlack);
+  animation: scrollRight 40s linear infinite; /* animations.css */
+}
+
+.aboutExp__cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px 48px;
+  margin-top: 11px;
+  padding: 0 20px;
+  list-style: none;
+}
+
+/* label paper with the torn right edge (Figma "Rectangle 4897") */
+.aboutCard {
+  display: block;
+  height: 73px;
+  text-decoration: none;
+  filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.25));
+  transition: translate 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aboutCard__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  min-width: 266px;
+  height: 100%;
+  padding: 0 52px 0 28px;
+  text-align: center;
+  background: var(--mainBg);
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 26%, calc(100% - 11px) 48%, calc(100% - 5px) 68%, calc(100% - 16px) 86%, calc(100% - 5px) 100%, 0 100%);
+}
+
+.aboutCard__title {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--lightBlack);
+}
+
+.aboutCard__sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  letter-spacing: -0.03em;
+  color: var(--lightBlack);
+}
+
+.aboutCard__badge {
+  position: absolute;
+  top: -16px;
+  right: -14px;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 52px;
+  border: 2px solid var(--lightBlack);
+  border-radius: 12px;
+  background: var(--mainBg);
+  rotate: 16.5deg;
+  transition: rotate 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.aboutCard__badge img {
+  width: 72%;
+  height: auto;
+}
+
+a.aboutCard:hover,
+a.aboutCard:focus-visible {
+  translate: 0 -4px;
+}
+
+a.aboutCard:hover .aboutCard__badge,
+a.aboutCard:focus-visible .aboutCard__badge {
+  rotate: -6deg;
+}
+
+/* ---------- Achievements ---------- */
+.aboutAch {
+  z-index: 1; /* above the pink stroke that starts behind the board */
+  padding: 144px 20px 0;
+}
+
+.aboutAch__title {
+  width: min(1117px, 100%);
+  margin: 0 auto;
+  font-size: 95px;
+  line-height: 0.818;
+}
+
+.aboutAch__title .w,
+.aboutCurious__head .w {
+  display: inline-block;
+  transition: none;
+}
+
+.aboutAch__star {
+  display: inline-block;
+  width: 0.47em;
+  margin-left: 0.02em;
+  vertical-align: top;
+  rotate: 50deg;
+}
+
+/* ----- Board: everything inside is placed in Figma px, 1 unit = var(--u) ----- */
+.board {
+  width: min(1117px, 100%);
+  aspect-ratio: 1117 / 760;
+  margin: 77px auto 0;
+  container-type: inline-size;
+}
+
+.board__inner {
+  --u: calc(100cqw / 1117);
+  position: absolute;
+  inset: 0;
+}
+
+.board__frame {
+  position: absolute;
+  inset: 0;
+  background: url("../assets/corkboard.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 calc(10 * var(--u)) 0 var(--lightBlack));
+}
+
+.board__notes {
+  display: contents;
+}
+
+/* ----- Notes ----- */
+.note {
+  position: absolute;
+}
+
+.note__paperGroup {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.note__part,
+.note__back {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+
+.note__back {
+  background: #F7EBA5;
+}
+
+.note__img,
+.note__sticker,
+.note__pinSvg,
+.note__clip,
+.note__label {
+  transform-box: fill-box;
+  transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.note__pinSvg {
+  transform-origin: 50% 100%;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .note:hover .note__paperGroup {
+    transform: translateY(calc(-8 * var(--u))) rotate(-1.5deg);
+  }
+
+  .note:hover .note__img {
+    transform: scale(1.06) rotate(-2deg);
+  }
+
+  .note:hover .note__sticker {
+    transform: rotate(14deg) scale(1.12);
+  }
+
+  .note:hover .note__pinSvg {
+    transform: rotate(-12deg) translateY(-2px);
+  }
+
+  .note:hover .note__clip {
+    transform: translateY(calc(-4 * var(--u)));
+  }
+
+  .note:hover .note__label {
+    transform: rotate(-2deg);
+  }
+}
+
+/* ----- Labels (same torn paper as the experience cards) ----- */
+.note__label {
+  position: absolute;
+  filter: drop-shadow(calc(3 * var(--u)) calc(4 * var(--u)) 0 rgba(0, 0, 0, 0.25));
+}
+
+.note__labelBody {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  width: 100%;
+  height: 100%;
+  padding: 0 calc(24 * var(--u));
+  text-align: center;
+  background: var(--mainBg);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 5 * var(--u)) 0,
+    100% 26%,
+    calc(100% - 11 * var(--u)) 48%,
+    calc(100% - 5 * var(--u)) 68%,
+    calc(100% - 16 * var(--u)) 86%,
+    calc(100% - 5 * var(--u)) 100%,
+    0 100%
+  );
+}
+
+.note__labelTitle {
+  font-size: max(calc(25 * var(--u)), 16px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--lightBlack);
+}
+
+.note__labelSub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: max(calc(16 * var(--u)), 12px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--lightBlack);
+}
+
+/* the "x3" badge */
+.note__badge {
+  position: absolute;
+  left: calc(214 * var(--u));
+  top: calc(-16 * var(--u));
+  width: calc(67 * var(--u));
+}
+
+.note__badge svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.note__badge--pink .badge__fill { fill: var(--accent1Lvl2); }
+.note__badge--teal .badge__fill { fill: var(--accent2Lvl1); }
+
+/* ----- See also ----- */
+.board__seeAlso {
+  position: absolute;
+  left: calc(87 * var(--u));
+  top: calc(610 * var(--u));
+  width: calc(932 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(41 * var(--u));
+}
+
+.board__seeAlsoTitle {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  flex: none;
+  font-size: max(calc(32 * var(--u)), 20px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--mainBg);
+  text-shadow: 0 calc(4 * var(--u)) 0 var(--mediumBlack);
+}
+
+.board__coin {
+  width: calc(42 * var(--u));
+  height: auto;
+}
+
+.board__seeAlso ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(41 * var(--u));
+  list-style: none;
+}
+
+.board__seeAlso li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  padding-left: calc(8 * var(--u));
+  border-left: calc(4 * var(--u)) solid var(--mainBg);
+  color: var(--mainBg);
+}
+
+.board__seeTitle {
+  font-size: max(calc(21 * var(--u)), 15px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.board__seeSub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: max(calc(16 * var(--u)), 12px);
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Still curious ---------- */
+.aboutCurious {
+  --art: 1;
+  --face: 577px;
+  --gap: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26% 20px 0;
+  overflow-x: clip;
+}
+
+/* pink body under the bumpy top edge */
+.aboutCurious::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin-top: calc(40% * var(--art));
+  background: var(--accent1Lvl1);
+}
+
+/* page coordinates again: starts 225 design px above this section, behind the board */
+.aboutCurious__art {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(100% * var(--art));
+  height: auto;
+  margin-top: calc(-17.578% * var(--art));
+  translate: -50% 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.aboutCurious__fill {
+  fill: var(--accent1Lvl1);
+}
+
+.aboutCurious__head {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.aboutCurious__kicker {
+  font-size: 64px;
+  font-weight: 800;
+}
+
+.aboutCurious__star {
+  position: absolute;
+  left: -14px;
+  top: -10px;
+  width: 31.5px;
+}
+
+.aboutCurious__title {
+  font-size: 95.7px;
+  line-height: 0.818;
+}
+
+.aboutCurious__actions {
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 81px;
+}
+
+.aboutCurious__actions .btn1 {
+  min-width: 16.6em;
+}
+
+/* cream dome that follows the face: its top sits a little above the brows */
+.aboutCurious__dome {
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: calc(var(--gap) + var(--face) * 0.16);
+  padding-bottom: calc(var(--face) * 0.1);
+}
+
+.aboutCurious__dome::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--face) * -0.16);
+  bottom: 0;
+  left: 50%;
+  width: max(calc(var(--face) * 2.3), calc(100% + 80px));
+  translate: -50% 0;
+  background: var(--mainBg);
+  border-radius: 50% 50% 0 0 / calc(var(--face) * 0.5) calc(var(--face) * 0.5) 0 0;
+}
+
+.aboutFace.face {
+  width: var(--face);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1150px) {
+  .aboutHero__kicker { font-size: 52px; }
+  .aboutHero__title { font-size: 72px; }
+  .aboutHero__bio { font-size: 20px; }
+  .aboutHero__portrait { margin-top: -10px; }
+  .aboutAch__title,
+  .aboutCurious__title { font-size: 72px; }
+  .aboutCurious__kicker { font-size: 52px; }
+  .aboutCurious { --face: 460px; --gap: 110px; }
+}
+
+@media (max-width: 900px) {
+  .aboutHero {
+    /* flex-direction: column; */
+            flex-direction: column-reverse;
+
+    align-items: center;
+    padding-bottom: 120px;
+  }
+  .about{margin-top: 0; }
+  .aboutHero__text { flex: none; width: 100%; }
+  .aboutHero__art { margin-top: calc(-480 / 1280 * 100vw); }
+  .aboutHero__portrait { margin:0 0 24px 0; }
+  .aboutAch { padding-top: 100px; }
+  .aboutCurious { --face: 380px; --gap: 90px; }
+  .aboutCurious__actions { margin-top: 48px; }
+}
+
+@media (max-width: 760px) {
+  .board {
+    aspect-ratio: auto;
+    margin-top: 48px;
+  }
+
+  .board__inner {
+    --u: min(calc(100cqw / 460), 0.9px);
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56px 28px 48px;
+  }
+
+  .board__frame {
+    background: none;
+    filter: none;
+    border: 24px solid transparent;
+    border-image: url("../assets/corkboard.png") 50 fill / 24px stretch;
+  }
+
+  .board__notes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 140px;
+    width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .board .note {
+    position: sticky;
+    top: 96px !important;
+    left: auto !important;
+    flex: none;
+    animation: none;
+  }
+
+
+  .board__seeAlso {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .board__seeAlso ul {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .note__labelTitle { font-size: 18px; }
+  .note__labelSub { font-size: 13px; }
+  .board__seeAlsoTitle { font-size: 26px; }
+  .board__seeTitle { font-size: 18px; }
+  .board__seeSub { font-size: 14px; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 560px) {
+  .aboutHero { padding-top: 32px; }
+  .aboutHero__kicker { font-size: 40px; }
+  .aboutHero__title { font-size: 44px; }
+  .aboutHero__bio { margin-top: 28px; font-size: 17px; }
+  .aboutHero__actions { margin-top: 32px; }
+  .aboutAch__title,
+  .aboutCurious__title { font-size: 44px; }
+  .aboutCurious__kicker { font-size: 36px; }
+  .aboutCurious {
+    --art: 1.6;
+    --face: 240px;
+    --gap: 64px;
+    padding-top: 46%;
+  }
+  .aboutCurious__actions { margin-top: 36px; }
+
+  .aboutCurious__actions .btn1 {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .board__inner { padding: 44px 20px 36px; }
+  .board__frame { border-width: 18px; border-image-width: 18px; }
+  .board__notes { gap: 110px; margin-bottom: 32px; }
+  .board .note { top: 88px !important; }
+  .note__labelTitle { font-size: 16px; }
+  .note__labelSub { font-size: 12px; }
+  .board__seeAlsoTitle { font-size: 22px; }
+  .board__seeTitle { font-size: 16px; }
+  .board__seeSub { font-size: 13px; }
+
+  .aboutCard__body { min-width: 0; padding-right: 44px; }
+  .aboutCard__title { font-size: 21px; }
+  .aboutCard__sub { font-size: 14px; }
+}
+@media (max-width: 900px) {
+
+  .aboutHero__art {
+    top: 0;
+    left: 20%;
+    width: 140vw;
+    margin-top: 0;
+    translate: -50% 0;
+    z-index: 0;
+  }
+
+  .aboutHero__text,
+  .aboutHero__portrait {
+    position: relative;
+    z-index: 1;
+  }
+}

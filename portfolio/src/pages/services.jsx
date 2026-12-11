@@ -112,7 +112,7 @@ const Services = () => {
             )}
         </section>
     </main>
-    <Footer />
+    <Footer className="footerWrap--teal" />
     </> );
 }
 

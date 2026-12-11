@@ -1,0 +1,106 @@
+.pscreens {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+.pscreens__track {
+  --w: 260px;
+  --r: 430 / 932;
+  --rad: 24px;
+  --bleedL: 103px;
+  --bleedR: 100px;
+  --fade: 124px;
+  display: flex;
+  gap: 56px;
+  overflow-x: auto;
+  padding: 28px 0 24px;
+  margin: 0 calc(var(--bleedR) * -1) 0 calc(var(--bleedL) * -1);
+  list-style: none;
+  cursor: grab;
+  scrollbar-width: none;
+  scroll-behavior: auto;
+  transition: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent calc(var(--fade) * 0.1), #000 var(--fade));
+  mask-image: linear-gradient(90deg, transparent 0, transparent calc(var(--fade) * 0.1), #000 var(--fade));
+}
+.pscreens__track::-webkit-scrollbar { display: none; }
+.pscreens__track.isDrag { cursor: grabbing; }
+.pscreens--desktop .pscreens__track { --w: 560px; --r: 1440 / 1024; --rad: 12px; }
+.pscreens--watch .pscreens__track { --w: 200px; --r: 198 / 242; --rad: 44px; }
+.pscreens--tv .pscreens__track { --w: 520px; --r: 900 / 507; --rad: 14px; }
+
+.pscreens__item {
+  flex: 0 0 var(--w);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: none;
+}
+.pscreens__shot {
+  aspect-ratio: var(--r);
+  border-radius: var(--rad);
+  overflow: hidden;
+  background: var(--secondaryBg);
+  box-shadow: 4px 2px 8px rgba(0, 0, 0, 0.61);
+  transition: transform 260ms var(--imgEaseOut), box-shadow 260ms var(--imgEaseOut);
+}
+.pscreens__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.pscreens__label {
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  padding-bottom: 2px;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 200ms ease, transform 260ms var(--imgEaseOut);
+}
+
+@media (hover: hover) {
+  .pscreens__track:not(.isDrag) .pscreens__item:hover .pscreens__shot {
+    transform: translateY(-10px);
+    box-shadow: 4px 2px 15px rgba(0, 0, 0, 0.61);
+  }
+  .pscreens__track:not(.isDrag) .pscreens__item:hover .pscreens__label {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 1150px) {
+  .pscreens__track { --w: 220px; --bleedL: 40px; --bleedR: 40px; --fade: 80px; gap: 32px; }
+  .pscreens--desktop .pscreens__track { --w: 420px; }
+  .pscreens--watch .pscreens__track { --w: 170px; }
+  .pscreens--tv .pscreens__track { --w: 400px; }
+}
+
+@media (max-width: 560px) {
+  .pscreens__track { --w: 170px; --bleedL: 16px; --bleedR: 16px; --fade: 40px; gap: 18px; }
+  .pscreens--desktop .pscreens__track { --w: 280px; }
+  .pscreens--watch .pscreens__track { --w: 130px; }
+  .pscreens--tv .pscreens__track { --w: 270px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pscreens__shot,
+  .pscreens__label { transition: opacity 200ms ease; }
+  .pscreens__track .pscreens__item:hover .pscreens__shot,
+  .pscreens__track .pscreens__item:hover .pscreens__label { transform: none; }
+}
+
+@media (max-width: 1150px) {
+  .pscreens__label { font-size: 19px; }
+}
+@media (max-width: 560px) {
+  .pscreens__label { font-size: 16px; }
+}

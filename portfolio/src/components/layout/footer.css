@@ -19,6 +19,14 @@
   container-type: inline-size;
 }
 
+.footerWrap--teal {
+  background: var(--accent2Lvl1);
+}
+
+.footerWrap--teal .footer {
+  background: transparent;
+}
+
 /* ---------- Dome + ellipse ---------- */
 .footer__art {
   position: absolute;

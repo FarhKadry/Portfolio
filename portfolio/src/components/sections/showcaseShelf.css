@@ -6,8 +6,8 @@
 
 .showcase__stage {
   --u: calc(100cqw / var(--frame));
-  --start: 900ms; /* waits for the hero title, keep in sync with START_MS */
-  --push: 450ms; /* keep in sync with PUSH_MS */
+  --start: 900ms;
+  --push: 450ms; 
   --spring: cubic-bezier(0.34, 1.35, 0.64, 1);
   position: relative;
   height: calc(var(--h) * var(--u));
@@ -50,11 +50,11 @@
   opacity: var(--fade, 1);
   -webkit-tap-highlight-color: transparent;
   -webkit-user-drag: none;
-  /* flies in speeding up (ease-in), then the spread picks up from there: no stop in between */
+  
   animation: folder-in 260ms cubic-bezier(0.4, 0, 1, 1) calc(var(--start) + var(--order) * 30ms) backwards; /* FLY_MS, STACK_STEP */
   transition: translate 850ms var(--spring); /* SPREAD_MS */
 }
-/* SPREAD ALONG SHELF (each folder as soon as it has landed) */
+/* SPREAD ALONG SHELF  */
 .folder.is-landed,
 .is-spread .folder,
 .is-ready .folder {
@@ -311,4 +311,4 @@
   .folder,
   .folder__body,
   .showcase__card { transition: none !important; }
-}
+}

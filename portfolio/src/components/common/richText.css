@@ -1,0 +1,14 @@
+.richText p + p,
+.richText p + ul,
+.richText ul + p {
+  margin-top: 14px;
+}
+.richText ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 24px;
+}
+.richText strong {
+  font-weight: 700;
+}

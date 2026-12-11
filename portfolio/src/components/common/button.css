@@ -75,6 +75,11 @@
 .btn_size1{
     font-size: clamp(18px, 0.75vw + 14px, 24px);
 }
+/* Smaller button: 18px on desktop, down to 15px on phones.
+   A parent can set --btnSize2 to resize it (the message letter does). */
+.btn_size2{
+    font-size: var(--btnSize2, clamp(15px, 0.4vw + 13px, 18px));
+}
 /* Wider button (phone Figma: 230 × 46 at 18px) */
 .btn_wide{
     min-width: 12.8em;
@@ -84,4 +89,37 @@
     display: flex;
     justify-content: center;
     margin-bottom: 100px;
+}
+/* ---------- Back (project pages): pink, arrow always on the left pointing back ---------- */
+.btn_back{
+    min-width: 0;
+    font-size: 19px;
+    padding: 0.5em 1.1em;
+    background: var(--accent1Lvl2);
+    color: #25181b;
+    white-space: nowrap;
+}
+.btn_back .btn1__icon{
+    order: -1;
+    width: 1.4em;
+    transform: scaleX(-1);
+}
+@media (hover: hover){
+    .btn_back:hover{
+        background-color: var(--accent1Lvl1);
+    }
+    .btn_back:hover .btn1__icon{
+        width: 1.4em;
+        transform: scaleX(-1) rotate(-8.74deg);
+    }
+}
+.btn_back:active{
+    background-color: var(--accent1Lvl1);
+}
+@media (max-width: 900px){
+    .btn_back{ font-size: 17px; }
+}
+
+@media (max-width: 560px){
+    .btn1{ font-size: 16px; }
 }

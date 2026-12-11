@@ -12,17 +12,21 @@ import folderFront from '../../assets/folder front.svg';
 import iconFilm from '../../assets/skillicon01.svg';
 import iconHand from '../../assets/skillicon03.svg';
 import iconEye from '../../assets/skillicon04.svg';
+import iconPhone from '../../assets/skillicon05.svg';
+import iconNotes from '../../assets/skillicon06.svg';
+import iconCursor from '../../assets/skillicon07.svg';
+import iconCode from '../../assets/skillicon08.svg';
 import './servicesSec2.css';
 
 gsap.registerPlugin(ScrollTrigger, Draggable, useGSAP);
 
 const SKILLS = [
   { name: 'Brand Identity Design', color: 'teal', icon: iconEye, x: 426, y: 645, r: -21.85, px: 210, py: 640, pr: -10 },
-  { name: 'User Research', color: 'cream', icon: iconEye, x: 556, y: 404, r: -21.85, px: 20, py: 440, pr: -6 },
-  { name: 'Interaction Design', color: 'yellow', icon: iconHand, x: 783, y: 524, r: -10.07, px: 440, py: 440, pr: -10 },
-  { name: 'Game UI/UX Design', color: 'teal', icon: iconHand, x: 807, y: 205, r: -16.95, px: 440, py: 230, pr: -12 },
+  { name: 'User Research', color: 'cream', icon: iconNotes, x: 556, y: 404, r: -21.85, px: 20, py: 440, pr: -6 },
+  { name: 'Interaction Design', color: 'yellow', icon: iconCursor, x: 783, y: 524, r: -10.07, px: 440, py: 440, pr: -10 },
+  { name: 'Game UI/UX Design', color: 'teal', icon: iconPhone, x: 807, y: 205, r: -16.95, px: 440, py: 230, pr: -12 },
   { name: 'XR Interaction Design', color: 'yellow', icon: iconHand, x: 132, y: 551, r: -39.85, px: 20, py: 240, pr: -14 },
-  { name: 'Coding & Development', color: 'pink', icon: iconHand, x: 308, y: 355, r: -22.99, px: 230, py: 220, pr: -8 },
+  { name: 'Coding & Development', color: 'pink', icon: iconCode, x: 308, y: 355, r: -22.99, px: 230, py: 220, pr: -8 },
   { name: 'Micro-Animation', color: 'pink', icon: iconFilm, x: 979, y: 363, r: -16.65, px: 230, py: 430, pr: -12 },
 ];
 

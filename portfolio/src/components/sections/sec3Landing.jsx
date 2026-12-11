@@ -102,14 +102,21 @@ export default function Sec3Landing() {
       </div>
 
       <div className="sec3__phones">
-        {PHONES.map((phone) => (
-          <div
-            key={phone.title}
-            className={`sec3__phone appearRise ${phone.featured ? 'sec3__phone--featured' : 'shift1'}`}
-          >
-            <Phone {...phone} />
-          </div>
-        ))}
+        <div className="sec3__track">
+          {[...PHONES, ...PHONES].map((phone, i) => {
+            const copy = i >= PHONES.length;
+            return (
+              <div
+                key={i}
+                className={`sec3__phone appearRise ${phone.featured ? 'sec3__phone--featured' : 'shift1'}`}
+                aria-hidden={copy || undefined}
+                inert={copy || undefined}
+              >
+                <Phone {...phone} />
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       <div className="sec3__buttons appearPop">

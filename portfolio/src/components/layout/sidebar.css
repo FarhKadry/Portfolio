@@ -4,7 +4,7 @@
   --peek: 19px;
   position: fixed;
   left: 0;
-  top: clamp(90px, 18vh, 170px);
+  bottom: clamp(32px, 14vh, 140px);
   z-index: 100;
   cursor: pointer;
   transform: translateX(0);
@@ -56,19 +56,17 @@
 }
 
 
-/* tablet */
 @media (max-width: 1024px) {
   .sidebar {
     --w: 62px;
     --icon: 32px;
   }
 }
-/* phone */
 @media (max-width: 600px) {
   .sidebar {
     --w: 52px;
     --icon: 28px;
-    top: 30vh;
+    bottom: 12vh;
   }
   .sidebar__panel {
     padding: 14px 0;

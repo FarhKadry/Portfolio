@@ -17,3 +17,9 @@
 .scrollStroke__path {
   stroke: var(--accent1Lvl1);
 }
+
+@media (max-width: 560px) {
+  .scrollStroke {
+    visibility: hidden;
+  }
+}

@@ -1,4 +1,3 @@
-import RetroWindow from './RetroWindow';
 import SearchBar from './searchBar';
 import star from '../../assets/sticker-star.svg';
 import './projectFilters.css';
@@ -7,14 +6,14 @@ export default function ProjectFilters({ categories, active, onCategory, onSearc
   const chips = [{ categoryID: 'all', name: 'All Projects' }, ...categories];
 
   return (
-    <RetroWindow className="pfilters">
+    <div className="pfilters">
       <div className="pfilters__top">
-        <h1 className="pfilters__title subheading">
+        <h1 className="pfilters__title subheading springIn">
           <img className="pfilters__star" src={star} alt="" />
           <span className="accent font_teal1">P</span>rojects
         </h1>
 
-        <div className="pfilters__tools">
+        <div className="pfilters__tools springIn" style={{ '--delay': '150ms' }}>
           <SearchBar startOpen onQueryChange={onSearch} onSearch={onSearch} />
 
           <div className="pfilters__views" role="group" aria-label="Layout">
@@ -48,10 +47,10 @@ export default function ProjectFilters({ categories, active, onCategory, onSearc
       </div>
 
       <ul className="pfilters__chips" aria-label="Filter by category">
-        {chips.map((cat) => {
-          const isActive = active === cat.categoryID;
+        {chips.map((cat, i) => {
+          const isActive = cat.categoryID === 'all' ? !active.length : active.includes(cat.categoryID);
           return (
-            <li key={cat.categoryID}>
+            <li key={cat.categoryID} className="pfilters__chipItem" style={{ '--i': i }}>
               <button
                 type="button"
                 className={`pfilters__chip font_mediumBlack ${isActive ? 'text_bold' : 'text_medium'}`}
@@ -69,6 +68,6 @@ export default function ProjectFilters({ categories, active, onCategory, onSearc
           );
         })}
       </ul>
-    </RetroWindow>
+    </div>
   );
 }

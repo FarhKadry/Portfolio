@@ -1,4 +1,6 @@
 .intro {
+  position: relative;
+  z-index: 1;
   --introPad: clamp(120px, 18vw, 230px);
   width: 100%;
   padding: var(--introPad) 20px clamp(160px, 22vw, 300px);

@@ -326,3 +326,18 @@
     animation: none;
   }
 }
+
+/* ---------- Image rise (project pages) ----------
+   Rises out of its bottom edge while settling from 1.18×, like the project card hover. */
+:root {
+  --imgEase: cubic-bezier(0.65, 0, 0.35, 1);
+  --imgEaseOut: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes img-rise {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes img-settle {
+  from { transform: scale(1.18); }
+  to { transform: none; }
+}

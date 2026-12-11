@@ -7,7 +7,12 @@ const QuoteButton = (props) => {
     const btnRef = useRef(null);
 
     return (
-        <Link ref={btnRef} to={props.link || '/services'} className={`quoteBtn ${props.style1 || ''}`}>
+        <Link
+            ref={btnRef}
+            to={props.link || '/services'}
+            className={`quoteBtn ${props.active ? 'isActive' : ''} ${props.style1 || ''}`}
+            aria-current={props.active ? 'page' : undefined}
+        >
             <CharacterHover
                 size={58}
                 className="quoteAvatar"

@@ -114,6 +114,12 @@
   height: calc(100% + 125px);
   object-fit: cover;
   pointer-events: none;
+  animation: services-lines-in 600ms ease-out 1650ms both;
+}
+
+@keyframes services-lines-in {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
 }
 
 .servicesGrid {
@@ -189,7 +195,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .servicesPanel {
+  .servicesPanel,
+  .servicesDiv {
     animation: none;
   }
 }

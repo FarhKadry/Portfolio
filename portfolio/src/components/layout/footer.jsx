@@ -22,7 +22,7 @@ const NAV = [
 const QUICK = [
   { name: 'Sitemap', link: '/sitemap' },
   { name: 'FAQ', link: '/faq' },
-  { name: 'Message', link: '/contact' },
+  { name: 'Message', link: '/message' },
 ];
 
 // Same stickers as the launch screen. x / y in design px of that layout's frame width.
@@ -58,7 +58,7 @@ const ELLIPSE = `M ${CX - RX} ${CY} A ${RX} ${RY} 0 0 1 ${CX + RX} ${CY} A ${RX}
 // The footer sticks once it reaches the top and fills the screen. While it's stuck, the
 // scroll draws the ellipse in over the top; once it's drawn its bumps keep running around it
 // and the stickers pop in.
-export default function Footer() {
+export default function Footer({ className = '' }) {
   const layout = useLayout();
   const wrap = useRef(null);
   const footer = useRef(null);
@@ -118,7 +118,7 @@ export default function Footer() {
   );
 
   return (
-    <div className="footerWrap" ref={wrap}>
+    <div className={`footerWrap ${className}`} ref={wrap}>
       <footer ref={footer} className={`footer ${drawn ? 'is-drawn' : ''}`}>
         <svg className="footer__art" viewBox="0 -134 1280 734" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
           <defs>

@@ -1,0 +1,99 @@
+.pslider {
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 864 / 452;
+  border: 1px solid var(--lightBlack);
+  border-radius: 42px;
+  background: var(--secondaryBg);
+  transform-origin: bottom center;
+  transition: none;
+}
+.pslider:focus-visible {
+  outline: 2px solid var(--mediumBlack);
+  outline-offset: 4px;
+}
+.pslider__viewport {
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.pslider__viewport:active {
+  cursor: grabbing;
+}
+.pslider__track {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 1200ms var(--imgEase);
+}
+.pslider__slide {
+  flex: 0 0 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  transition: none;
+}
+.pslider__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: none;
+}
+
+.pslider__progress {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  list-style: none;
+}
+.pslider__line {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  padding: 9px 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.pslider__line span {
+  display: block;
+  width: 6px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--thirdBg);
+  opacity: 0.5;
+  box-shadow: 1px 1px 0 rgba(25, 25, 25, 0.35);
+  transition: height 320ms var(--imgEaseOut), opacity 320ms ease;
+}
+.pslider__line[aria-current='true'] span {
+  height: 89px;
+  opacity: 1;
+}
+.pslider__line:focus-visible {
+  outline: 2px solid var(--thirdBg);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.isIntro .pslider {
+  animation: img-rise 700ms var(--imgEase) both;
+}
+.isIntro .pslider__slide img {
+  transform-origin: bottom center;
+  animation: img-settle 800ms var(--imgEaseOut) both;
+}
+
+@media (max-width: 560px) {
+  .pslider { border-radius: 24px; }
+  .pslider__progress { right: 8px; }
+  .pslider__line { padding: 6px 0; }
+  .pslider__line span { height: 16px; }
+  .pslider__line[aria-current='true'] span { height: 44px; }
+}

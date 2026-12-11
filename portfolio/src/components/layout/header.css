@@ -19,8 +19,11 @@
     transition: transform 0.4s var(--ease-out);
     will-change: transform;
 }
+.headerCont.menuOpen {
+    z-index: 150;
+}
 .headerCont.isHidden {
-    transform: translateY(calc(-100% - 2px)); 
+    transform: translateY(calc(-100% - 2px));
 }
 
 .headerCont header {
@@ -31,7 +34,6 @@
     padding-right: 40px;
 }
 
-/* ───────── logo ───────── */
 .headerCont .logo {
     flex-shrink: 0;
     width: 170px;
@@ -54,13 +56,33 @@
 .headerCont .searchBar { height: 42px; }
 .headerCont .searchBar.open { height: 50px; }
 
-/* ───────── nav ───────── */
+.crumbsNav {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    margin-right: auto;
+    padding-left: 17px;
+}
+.crumbs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    list-style: none;
+    font-size: 18px;
+    white-space: nowrap;
+}
+.crumbs li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .navCont {
     display: flex;
     margin-right: auto;
 }
 
-/* ───────── right side ───────── */
 .actionsCont {
     display: flex;
     align-items: center;
@@ -69,7 +91,6 @@
     flex-shrink: 0;
 }
 
-/* ───────── burger ───────── */
 .burgermenu {
     display: none;
     flex-shrink: 0;
@@ -100,38 +121,54 @@
 .menuOpen .burgermenu span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .menuOpen .burgermenu span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
-/* ───────── mobile menu ───────── */
 .mobileMenu {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-    margin-top: 4px;
-    grid-template-rows: 0fr;
+    height: calc(100dvh - 66px);
+    margin-top: 2px;
+    flex-direction: column;
     background: var(--mainbg);
-    transition: grid-template-rows 0.5s var(--ease-fluid);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition: clip-path 0.55s var(--ease-fluid), visibility 0s linear 0.55s;
 }
-.menuOpen .mobileMenu { grid-template-rows: 1fr; }
-.mobileMenuInner {
+.menuOpen .mobileMenu {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition: clip-path 0.55s var(--ease-fluid), visibility 0s;
+}
+.mobileMenu .mainNav.mobile {
+    flex: 1;
     min-height: 0;
-    overflow: hidden;
+    overflow-y: auto;
+}
+.mobileMenu__foot {
+    flex-shrink: 0;
+    padding: 18px 24px 22px;
+    font-size: 18px;
+    color: var(--mediumblack);
+    border-top: 2px solid var(--mediumblack);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.menuOpen .mobileMenu__foot {
+    opacity: 1;
+    transition: opacity 0.4s ease 0.45s;
 }
 
-/* ───────── responsive ───────── */
 
-/* laptop: tighten the bar */
 @media (max-width: 1240px) {
     .headerCont header { padding-right: 24px; }
     .headerCont .logo { width: 120px; }
     .navCont .headerNav { width: clamp(86px, 9vw, 119px); }
 
-    /* make room for the open search by tucking the quote label away */
-    .searchOpen .quoteBtn { gap: 0; padding-right: 6px; }
+        .searchOpen .quoteBtn { gap: 0; padding-right: 6px; }
     .searchOpen .quoteLabel { max-width: 0; opacity: 0; }
 }
 
-/* tablet + phone: burger menu */
 @media (max-width: 900px) {
     .headerCont header { min-height: 64px; padding-right: 16px; }
     .headerCont .logo { width: auto; padding: 0 16px; }
@@ -139,19 +176,24 @@
     .navCont { display: none; }
     .actionsCont { gap: 10px; }
     .burgermenu { display: flex; }
-    .mobileMenu { display: grid; }
+    .mobileMenu { display: flex; }
 
     .headerCont .quoteAvatar { width: 42px; height: 42px; }
     .burgermenu { width: 44px; height: 42px; }
+
+    .crumbsNav { padding-left: 16px; }
+    .crumbs li:last-child { display: none; }
 }
 
-/* phone: avatar-only quote button, search takes the free space */
 @media (max-width: 600px) {
     .headerCont .logo { padding: 0 12px; }
     .headerCont .logo img { width: 38px; }
     .headerCont .quoteBtn { gap: 0; padding: 2px 4px; max-width: 64px; }
     .headerCont .quoteLabel { max-width: 0; opacity: 0; }
     .headerCont .searchBar { --open-w: min(239px, calc(100vw - 150px)); }
+    .crumbsNav { padding-left: 12px; }
+    .crumbs { display: none; }
+    .mobileMenu__foot { padding: 14px 20px 18px; font-size: 16px; }
 
     .searchOpen .quoteBtn {
         max-width: 0;

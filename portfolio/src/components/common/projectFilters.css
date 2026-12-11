@@ -1,12 +1,7 @@
-/* RetroWindow tuned for this page (variables live in retroWindow.css) */
 .pfilters {
-  --win-bg: var(--secondaryBg);
-}
-.pfilters .window__body {
   display: flex;
   flex-direction: column;
-  gap: clamp(24px, 3vw, 42px);
-  padding: clamp(24px, 3vw, 42px) clamp(16px, 2vw, 22px);
+  gap: 22px;
 }
 
 /* ---------- Title row ---------- */
@@ -19,7 +14,6 @@
 }
 /* .subheading (general.css) does the cream fill, stroke and shadow; the P uses .accent */
 .pfilters__title {
-  font-size: clamp(38px, 3vw + 16px, 54px);
   line-height: 1;
 }
 .pfilters__title .accent {
@@ -68,23 +62,38 @@
 .pfilters__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
   list-style: none;
 }
 .pfilters__chip {
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 12px 16px;
-  font-size: clamp(15px, 0.4vw + 13px, 18px);
+  padding: 8px 16px;
+  font-size: 16px;
   white-space: nowrap;
   background: transparent;
   border: 1px solid var(--mediumBlack);
   border-radius: 12px;
   cursor: pointer;
 }
-.pfilters__chip[aria-pressed="true"] {
+.pfilters__chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--accent1Lvl2);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.65, 0, 0.8, 1);
+}
+.pfilters__chip:focus-visible::before,
+.pfilters__chip[aria-pressed="true"]::before {
+  transform: scaleX(1);
+}
+.pfilters__chip[aria-pressed="true"] {
   border-color: var(--lightBlack);
 }
 .pfilters__chip:focus-visible { outline: 2px solid var(--mediumBlack); outline-offset: 2px; }
@@ -97,7 +106,14 @@
   stroke-linejoin: round;
 }
 @media (hover: hover) {
-  .pfilters__chip[aria-pressed="false"]:hover { background: var(--thirdBg); }
+  .pfilters__chip:hover::before { transform: scaleX(1); }
+}
+
+.pfilters__chipItem {
+  animation: appear-wipe 550ms cubic-bezier(0.65, 0, 0.35, 1) calc(250ms + var(--i) * 70ms) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pfilters__chipItem { animation: none; }
 }
 
 /* ---------- Phones: search goes full width, chips scroll sideways ---------- */
@@ -108,8 +124,8 @@
   .pfilters__chips {
     flex-wrap: nowrap;
     overflow-x: auto;
-    margin: 0 calc(-1 * clamp(16px, 2vw, 22px));
-    padding: 0 clamp(16px, 2vw, 22px) 6px;
+    margin: 0 calc(-1 * clamp(16px, 5vw, 66px));
+    padding: 0 clamp(16px, 5vw, 66px) 6px;
     scrollbar-width: none;
   }
   .pfilters__chips::-webkit-scrollbar { display: none; }

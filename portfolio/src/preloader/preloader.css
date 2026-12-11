@@ -30,8 +30,8 @@
 }
 
 .preloader[data-layout='desktop'] {
-  --x: 107; --y: 140; --w: 1067; --h: 584;
-  --cs: 1; /* content scale */
+  --x: 48; --y: 52; --w: 1184; --h: 712;
+  --cs: 1.22;
   --win-radius: calc(43.636 * var(--u));
   --win-border: calc(1.455 * var(--u));
   --win-shadow-x: calc(8.727 * var(--u));
@@ -59,8 +59,8 @@
 }
 
 .preloader[data-layout='tablet'] {
-  --x: 40; --y: 190; --w: 520; --h: 480;
-  --cs: 0.92;
+  --x: 16; --y: 110; --w: 568; --h: 660;
+  --cs: 1.12;
   --win-radius: calc(36 * var(--u));
   --win-border: calc(1.2 * var(--u));
   --win-shadow-x: calc(7 * var(--u));
@@ -82,8 +82,8 @@
 }
 
 .preloader[data-layout='phone'] {
-  --x: 24; --y: 170; --w: 345; --h: 480;
-  --cs: 0.68;
+  --x: 12; --y: 104; --w: 369; --h: 640;
+  --cs: 0.8;
   --win-radius: calc(30 * var(--u));
   --win-border: max(1px, calc(1 * var(--u)));
   --win-shadow-x: calc(5 * var(--u));
@@ -105,17 +105,14 @@
 
 .preloader__content {
   position: absolute;
-  inset: 0;
+  inset: var(--head-h) 0 0;
+  padding-bottom: calc(var(--cs) * 106 * var(--u));
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--cs) * 50 * var(--u));
+  gap: calc(var(--cs) * 24 * var(--u));
   transition: opacity 220ms ease-out, transform 220ms ease-out;
-}
-.preloader[data-layout='desktop'] .preloader__content {
-  justify-content: flex-start;
-  padding-top: calc(50 * var(--u));
 }
 .preloader[data-morph='true'] .preloader__content {
   opacity: 0;
@@ -125,7 +122,7 @@
 .preloader__hero {
   flex: none;
   width: calc(var(--cs) * 493 * var(--u));
-  height: calc(var(--cs) * 271 * var(--u));
+  height: calc(var(--cs) * 261 * var(--u));
 }
 .preloader__welcome {
   position: absolute;
@@ -141,13 +138,75 @@
   transform: translateX(-50%);
 }
 
-.preloader__bar {
+.preloader__progress {
   flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   width: min(calc(var(--cs) * 491 * var(--u)), 88%);
-  height: calc(var(--cs) * 42 * var(--u));
+}
+.preloader__bar {
+  width: 100%;
+  height: max(10px, calc(var(--cs) * 19 * var(--u)));
+  border: 1px solid var(--pitchBlack, #000);
   border-radius: calc(66 * var(--u));
   background: var(--mainBg, #F3F5D7);
   overflow: hidden;
+}
+.preloader__percent,
+.preloader__line {
+  font-size: max(12px, calc(var(--cs) * 18 * var(--u)));
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+.preloader__percent {
+  margin-top: max(6px, calc(var(--cs) * 9 * var(--u)));
+  transition: none;
+}
+.preloader__line {
+  margin-top: max(6px, calc(var(--cs) * 8 * var(--u)));
+  padding-bottom: 0.1em;
+}
+.preloader__tap {
+  margin-top: max(10px, calc(var(--cs) * 14 * var(--u)));
+  font-size: max(15px, calc(var(--cs) * 20 * var(--u)));
+  animation: preloader-dissolve 1.4s ease-in-out infinite alternate;
+}
+@keyframes preloader-dissolve {
+  from { opacity: 1; filter: blur(0); letter-spacing: 0; }
+  to { opacity: 0.1; filter: blur(3px); letter-spacing: 0.04em; }
+}
+
+/* ---------- "Loading" (every page but the launch screen) ---------- */
+.preloader__word {
+  position: absolute;
+  left: 12.5%;
+  top: 6.76%;
+  width: 78.3%;
+  display: flex;
+  justify-content: center;
+}
+.loadingWord {
+  font-size: calc(var(--cs) * 77.84 * var(--u));
+  line-height: 1.3;
+  letter-spacing: -0.12em;
+  white-space: nowrap;
+  transform: rotate(-5deg);
+}
+.loadingWord__inner span {
+  -webkit-text-stroke: 0.0625em var(--mediumBlack, #191919);
+  paint-order: stroke fill;
+  text-shadow: 0 0.125em 0 var(--mediumBlack, #191919);
+  --stagger: 70ms;
+}
+.loadingWord__L {
+  font-size: 1.333em;
+  letter-spacing: -0.18em;
+  margin-right: 0.12em;
+}
+.loadingWord:not(.is-playing) .popLetter {
+  animation-play-state: paused;
 }
 .preloader__fill {
   position: absolute;
@@ -254,4 +313,5 @@
 @media (prefers-reduced-motion: reduce) {
   .preloader { --morph: 1ms; animation-duration: 1ms; }
   .welcome * { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+  .preloader__tap { animation: none; }
 }

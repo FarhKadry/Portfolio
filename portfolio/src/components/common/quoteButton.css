@@ -42,3 +42,10 @@
 }
 .quoteName { font-weight: 700; }
 .quoteCta { font-weight: 400; }
+
+.quoteBtn.isActive {
+    background: var(--accent1Lvl2);
+    transform: translateY(3px);
+    border-bottom-width: 1px;
+    box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.25);
+}

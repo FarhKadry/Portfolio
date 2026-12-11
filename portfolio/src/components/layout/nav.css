@@ -7,7 +7,7 @@
     list-style: none;
 }
 
-/* BURGER VER */
 .mainNav.mobile ul {
     flex-direction: column;
+    min-height: 100%;
 }

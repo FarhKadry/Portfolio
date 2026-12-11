@@ -49,8 +49,8 @@ export function preloadSounds() {
 
 export function unlockAudio() {
   const c = getContext();
-  if (c && c.state === 'suspended') c.resume();
   preloadSounds(); // pages other than the launch screen load their sounds here
+  return c && c.state === 'suspended' ? c.resume() : Promise.resolve();
 }
 
 // Unlock on the first interaction anywhere on the site, on every page.

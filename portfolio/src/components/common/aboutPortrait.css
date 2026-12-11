@@ -1,0 +1,294 @@
+.aboutPortrait {
+    --px: 0;
+    --py: 0;
+    --follow: 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    width: 360px;
+    aspect-ratio: 360 / 540;
+}
+
+.aboutPortrait__frame,
+.aboutPortrait__cut,
+.aboutPortrait__outline {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+}
+
+/* .aboutPortrait__frame,
+.aboutPortrait__cut {
+    overflow: hidden;
+} */
+
+.aboutPortrait__frame {
+    z-index: 1;
+}
+.pink__cont {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    height: 100%;
+    border-radius: 999px;
+}
+.aboutPortrait__pink {
+    position: absolute;
+    inset: 0;
+    background: var(--accent1Lvl2);
+    transform-origin: top center;
+    border-radius: 200px;
+    animation: portrait-pink 900ms cubic-bezier(0.65, 0, 0.35, 1) 250ms both;
+}
+
+.aboutPortrait__bg {
+    position: absolute;
+    animation: portrait-pink 200ms cubic-bezier(0.65, 0, 0.35, 1) 350ms both;
+
+    /* top: -6%; */
+    /* left: -6%; */
+    width: 100%;
+    height: 70%;
+    /* border-radius: 50%; */
+    border-radius: 0 0 50% 50%;
+    object-fit: cover;
+    object-position: top center;
+    translate: calc(var(--px) * -12px) calc(var(--py) * -10px);
+    transition: translate var(--follow);
+    animation: portrait-fade 300ms ease-out 300ms both;
+}
+
+.aboutPortrait__tags {
+    z-index: 4;
+    position: absolute;
+    inset: 0;
+    list-style: none;
+    pointer-events: none;
+    translate: calc(var(--px) * 22px) calc(var(--py) * 16px);
+    transition: translate var(--follow);
+}
+
+.aboutPortrait__tag {
+    position: absolute;
+    pointer-events: auto;
+    animation: spring-in 600ms var(--spring) calc(1300ms + var(--i) * 120ms) both;
+}
+
+.aboutPortrait__tag--1 { left: 14%; top: 9%; rotate: -6deg; }
+.aboutPortrait__tag--2 { left: 41%; top: 19%; rotate: 2deg; }
+.aboutPortrait__tag--3 { left: -10%; top: 23%; rotate: 5deg; }
+.aboutPortrait__tag--4 { left: 62%; top: 25.5%; rotate: -4deg; }
+
+.aboutPortrait__tagInner {
+    isolation: isolate;
+    overflow: hidden;
+    display: block;
+    padding: 7px 18px;
+    font-size: 16px;
+    white-space: nowrap;
+    background: var(--thirdBg);
+    border: 1.5px solid var(--mediumBlack);
+    border-radius: 12px;
+    box-shadow: 0 4px 0 var(--mediumBlack);
+    cursor: default;
+    z-index: 9999999;
+    bottom: 30px;
+    animation: portrait-bob 3.2s ease-in-out calc(var(--i) * -0.8s) infinite;
+    transition: box-shadow 250ms ease, translate 250ms ease, scale 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.aboutPortrait__tagInner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent1Lvl2);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s cubic-bezier(0.65, 0, 0.8, 1);
+}
+
+@media (hover: hover) {
+    .aboutPortrait__tag:hover .aboutPortrait__tagInner {
+        scale: 1.08;
+        translate: 0 -10px;
+        box-shadow: 0 8px 0 var(--mediumBlack);
+    }
+
+    .aboutPortrait__tag:hover .aboutPortrait__tagInner::before {
+        transform: scaleX(1);
+    }
+}
+
+.aboutPortrait__cut {
+    z-index: 11;
+    pointer-events: none;
+}
+
+.aboutPortrait__me,
+.aboutPortrait__shadow {
+    position: absolute;
+    left: -4%;
+    bottom: -2%;
+    width: 108%;
+    height: auto;
+    z-index: 1;
+    border-radius: 50%;
+    transition: translate var(--follow);
+    animation: portrait-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) 800ms both;
+}
+.aboutPortrait__me {
+    translate: calc(var(--px) * 10px) calc(var(--py) * 7px);
+    z-index: 5;
+}
+.aboutPortrait__shadow {
+    width: 110.1%;
+    translate: calc(var(--px) * 3px + 6px) calc(var(--py) * 2px + 4px);
+    animation-delay: 700ms;
+}
+
+.aboutPortrait__outline {
+    z-index: 3;
+    border: 3px solid var(--lightBlack);
+    pointer-events: none;
+}
+
+.aboutPortrait__sticker {
+    z-index: 12;
+    position: absolute;
+    height: auto;
+    translate: calc(var(--px) * 30px) calc(var(--py) * 24px);
+    transition: translate var(--follow), rotate 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: spring-in 600ms var(--spring) 1800ms both;
+}
+
+.aboutPortrait__sticker--smiley {
+    left: -4%;
+    top: 60%;
+    width: 25%;
+    rotate: -8deg;
+}
+
+.aboutPortrait__sticker--camera {
+    right: -8%;
+    bottom: 3%;
+    width: 30%;
+    rotate: 6deg;
+    animation-delay: 1950ms;
+}
+
+@media (hover: hover) {
+    .aboutPortrait:hover .aboutPortrait__sticker--smiley { rotate: 8deg; }
+    .aboutPortrait:hover .aboutPortrait__sticker--camera { rotate: -6deg; }
+}
+.aboutPortrait__pink {
+    animation: portrait-pink 1500ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+
+.aboutPortrait__bg {
+    animation: portrait-bg 1200ms cubic-bezier(0.22, 1, 0.36, 1) 350ms both;
+}
+
+.aboutPortrait__me {
+    animation: portrait-rise 1500ms cubic-bezier(0.22, 1, 0.36, 1) 650ms both;
+}
+
+.aboutPortrait__shadow {
+    animation: portrait-rise 1500ms cubic-bezier(0.22, 1, 0.36, 1) 550ms both;
+}
+/* @keyframes portrait-pink {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+} */
+
+/* @keyframes portrait-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+} */
+
+/* @keyframes portrait-rise {
+    from { opacity: 0; transform: translateY(12%); }
+    to { opacity: 1; transform: none; }
+} */
+
+@keyframes portrait-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+.aboutPortrait__pink {
+    animation: portrait-pink 1500ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+
+.aboutPortrait__bg {
+    transform-origin: top center;
+    width: 120%;
+    animation: portrait-bg 1200ms cubic-bezier(0.22, 1, 0.36, 1) 350ms both;
+}
+
+.aboutPortrait__me {
+    animation: portrait-rise 1500ms cubic-bezier(0.22, 1, 0.36, 1) 650ms both;
+}
+
+.aboutPortrait__shadow {
+    animation: portrait-rise 1500ms cubic-bezier(0.22, 1, 0.36, 1) 550ms both;
+}
+
+@keyframes portrait-pink {
+    from {
+        opacity: 1;
+        transform: scaleY(0.05);
+    }
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+@keyframes portrait-bg {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes portrait-rise {
+    from {
+        /* opacity: 0; */
+        scale:0;
+        transform: translateY(18%);
+    }
+    to {
+        /* opacity: 1; */
+        scale:1;
+        transform: none;
+    }
+}
+@media (max-width: 1150px) {
+    .aboutPortrait {
+         width: 300px; 
+        
+        }
+    .aboutPortrait__tagInner { 
+        padding: 6px 14px; font-size: 14px;
+     }
+}
+
+@media (max-width: 560px) {
+    .aboutPortrait {
+         width: 260px;
+         }
+    .aboutPortrait__tagInner { 
+        
+        padding: 5px 12px; font-size: 13px; box-shadow: 0 3px 0 var(--mediumBlack); 
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aboutPortrait *,
+    .aboutPortrait__tagInner {
+        animation-duration: 1ms;
+        animation-delay: 0ms;
+        animation-iteration-count: 1;
+    }
+}

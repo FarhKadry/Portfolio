@@ -9,3 +9,7 @@
 .home__title {
   font-size: clamp(40px, 6.4vw, 82px);
 }
+.home__hero {
+  position: relative;
+  z-index: 2;
+}

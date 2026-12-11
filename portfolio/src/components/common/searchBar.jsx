@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import './searchBar.css';
 
 const SearchBar = (props) => {
-    const [isOpen, setIsOpen] = useState(false);
+    const [isOpen, setIsOpen] = useState(!!props.startOpen);
     const [query, setQuery] = useState('');
     const formRef = useRef(null);
     const inputRef = useRef(null);
@@ -14,7 +14,7 @@ const SearchBar = (props) => {
     };
 
     useEffect(() => {
-        if (!isOpen) return;
+        if (!isOpen || props.startOpen) return;
 
         const onKey = (e) => {
             if (e.key === 'Escape') changeOpen(false);
@@ -30,7 +30,7 @@ const SearchBar = (props) => {
             document.removeEventListener('pointerdown', onDown);
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [isOpen, query]);
+    }, [isOpen, query, props.startOpen]);
 
     const expand = () => {
         if (isOpen) return;
@@ -39,7 +39,7 @@ const SearchBar = (props) => {
     };
 
     const onIconClick = (e) => {
-        if (isOpen && !query) {
+        if (isOpen && !query && !props.startOpen) {
             e.preventDefault();
             e.stopPropagation();
             changeOpen(false);
@@ -86,7 +86,10 @@ const SearchBar = (props) => {
                 placeholder={props.placeholder || 'Search projects...'}
                 aria-label={props.placeholder || 'Search projects'}
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                    setQuery(e.target.value);
+                    if (props.onQueryChange) props.onQueryChange(e.target.value);
+                }}
                 tabIndex={isOpen ? 0 : -1}
             />
         </form>

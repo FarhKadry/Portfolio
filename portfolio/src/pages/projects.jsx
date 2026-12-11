@@ -14,11 +14,12 @@ import './projects.css';
 
 const PER_PAGE = 10;
 
-// BENTO REPEAT
-const PATTERN = ['wide', 'small', 'big', 'big', 'small'];
+const PATTERN = ['big', 'small', 'small', 'big'];
 function sizeFor(i, count) {
-  const opensPair = i % 5 === 1 || i % 5 === 3;
-  return opensPair && i === count - 1 ? 'wide' : PATTERN[i % 5];
+  if (i === 0) return 'wide';
+  const k = (i - 1) % 4;
+  const opensRow = k === 0 || k === 2;
+  return opensRow && i === count - 1 ? 'wide' : PATTERN[k];
 }
 
 // Slider images for the hover
@@ -30,7 +31,7 @@ function slidesOf(slider) {
 export default function Projects() {
   const [projects, setProjects] = useState([]);
   const [status, setStatus] = useState('loading');
-  const [category, setCategory] = useState('all');
+  const [selected, setSelected] = useState([]);
   const [search, setSearch] = useState('');
   const [view, setView] = useState('grid');
   const [page, setPage] = useState(1);
@@ -40,7 +41,7 @@ export default function Projects() {
       .from('project')
       .select('projectID, title, description, thumbnail, tags, slider, projectCategory(category(categoryID, name))')
       .eq('visibility', true) // hidden projects stay out of the page
-      .order('projectID')
+      .order('sortOrder')
       .then(({ data, error }) => {
         if (error) {
           console.error(error);
@@ -68,16 +69,19 @@ export default function Projects() {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return projects.filter((p) => {
-      const inCategory = category === 'all' || p.categories.some((c) => c.categoryID === category);
+      const inCategory = !selected.length || p.categories.some((c) => selected.includes(c.categoryID));
       const text = [p.title, p.description, ...p.tags].join(' ').toLowerCase();
       return inCategory && (!q || text.includes(q));
     });
-  }, [projects, category, search]);
+  }, [projects, selected, search]);
 
   const totalPages = Math.ceil(filtered.length / PER_PAGE);
   const visible = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
-  const changeCategory = (id) => { setCategory(id); setPage(1); };
+  const changeCategory = (id) => {
+    setSelected((s) => (id === 'all' ? [] : s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
+    setPage(1);
+  };
   const changeSearch = (value) => { setSearch(value); setPage(1); };
   const changePage = (p) => {
     setPage(p);
@@ -92,7 +96,7 @@ export default function Projects() {
 
         <ProjectFilters
           categories={categories}
-          active={category}
+          active={selected}
           onCategory={changeCategory}
           onSearch={changeSearch}
           view={view}
@@ -112,6 +116,7 @@ export default function Projects() {
                 key={project.projectID}
                 project={project}
                 size={view === 'list' ? 'wide' : sizeFor(i, visible.length)}
+                order={view === 'list' || i === 0 ? 0 : (i - 1) % 2}
               />
             ))}
           </section>

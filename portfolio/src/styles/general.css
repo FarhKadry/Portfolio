@@ -70,6 +70,9 @@ h6{
 .font_pacifico{
   font-family: "Pacifico", cursive;
 }
+.font_dm{
+  font-family: "DM Sans", sans-serif;
+}
 
 /* ---------- Font weights ---------- */
 .text_extraBold{

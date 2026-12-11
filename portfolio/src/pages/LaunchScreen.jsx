@@ -10,8 +10,8 @@ import Sticker from './../launch/Sticker';
 import Preloader from './../preloader/Preloader';
 import { useAssetLoader } from './../preloader/useAssetLoader';
 import Sidebar from './../components/layout/Sidebar';
-import { playSound } from './../utils/sounds';
-import { TIMING, useLayout } from './../launch/scale';
+import { playSound, unlockAudio } from './../utils/sounds';
+import { TIMING, useSceneLayout } from './../launch/scale';
 import smiley from './../assets/sticker-smiley.svg';
 import headphones from './../assets/sticker-headphones.svg';
 import star from './../assets/sticker-star.svg';
@@ -43,14 +43,30 @@ const IMAGES = [smiley, headphones, star, arrow, envelope];
 // Phases: 'loading' (preloader) → 'morph' (its window shrinks into the screen)
 // → 'launch' (device, popup, keyboard and stickers animate in around it).
 export default function LaunchScreen() {
-  const layout = useLayout();
+  const layout = useSceneLayout();
   const navigate = useNavigate();
   const loader = useAssetLoader({ images: IMAGES });
   const [phase, setPhase] = useState('loading');
 
   useEffect(() => {
-    if (loader.done) setPhase((p) => (p === 'loading' ? 'morph' : p));
+    if (loader.done) setPhase((p) => (p === 'loading' ? 'ready' : p));
   }, [loader.done]);
+
+  const start = () => {
+    if (phase !== 'ready') return;
+    unlockAudio().then(() => setPhase('morph'));
+  };
+
+  useEffect(() => {
+    if (phase !== 'ready') return;
+    const onKey = (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      unlockAudio().then(() => setPhase('morph'));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [phase]);
 
   useEffect(() => {
     if (phase !== 'morph') return;
@@ -68,7 +84,7 @@ export default function LaunchScreen() {
   const stickersAt = hasKeys ? TIMING.keys + keyCount(layout) * TIMING.keyStagger + 200 : TIMING.keyboard;
 
   return (
-    <div className="launch">
+    <div className={`launch ${phase === 'ready' ? 'isReady' : ''}`} onClick={start}>
       <div
         className="launch__stage"
         style={{
@@ -79,7 +95,9 @@ export default function LaunchScreen() {
         }}
       >
         <div className="launch__scene" data-scene key={layout}>
-          {phase !== 'launch' && <Preloader layout={layout} loader={loader} morphing={phase === 'morph'} />}
+          {phase !== 'launch' && (
+            <Preloader layout={layout} loader={loader} ready={phase === 'ready'} morphing={phase === 'morph'} />
+          )}
 
           {phase === 'launch' && (
             <>
@@ -95,7 +113,7 @@ export default function LaunchScreen() {
         </div>
       </div>
 
-      {phase === 'launch' && <Sidebar delay={TIMING.sidebar} />}
+      {phase === 'launch' && <Sidebar delay={TIMING.sidebar} startOpen />}
     </div>
   );
 }

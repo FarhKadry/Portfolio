@@ -1,0 +1,96 @@
+@property --nudge {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.compare {
+  margin: 0;
+}
+.compare__box {
+  height: 395px;
+  overflow: hidden;
+  background: var(--secondaryBg);
+  border: 1px solid var(--pitchBlack);
+  border-radius: 15px;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+  transition: none;
+}
+.compare__layer {
+  padding:10px;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: none;
+}
+.compare__layer img {
+  display: block;
+    /* height: 92%; */
+    width: auto;
+    aspect-ratio: revert-layer;
+    max-width: 200px;
+    pointer-events: none;
+}
+.compare__layer--before { clip-path: inset(0 calc(100% - var(--pos) - var(--nudge)) 0 0); }
+.compare__layer--after { clip-path: inset(0 0 0 calc(var(--pos) + var(--nudge))); }
+
+.compare__strip {
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  left: calc(var(--pos) + var(--nudge));
+  width: 19px;
+  transform: translateX(-50%);
+  background: var(--strip) center top / 19px auto repeat-y;
+  border: 0;
+  padding: 0;
+  cursor: ew-resize;
+  transition: none;
+}
+.compare__strip::before {
+  content: '';
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  width: 51px;
+  height: 51px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--accent1Lvl2);
+  border: 1px solid var(--pitchBlack);
+}
+.compare__strip::after {
+  content: '';
+  position: absolute;
+  inset: 0 -14px;
+}
+.compare__strip:focus-visible {
+  outline: 2px solid var(--mediumBlack);
+  outline-offset: 3px;
+}
+
+.compare.isIn .compare__box {
+  animation: img-rise 700ms var(--imgEase) both;
+}
+.compare.isIdle.isIn {
+  animation: strip-hint 800ms ease-in-out 700ms infinite alternate;
+}
+.compare.isTouched {
+  --nudge: 0px;
+  animation: none;
+}
+@keyframes strip-hint {
+  from { --nudge: -7px; }
+  to { --nudge: 7px; }
+}
+
+@media (max-width: 560px) {
+  .compare__box { height: 300px; }
+  .compare__strip::before { width: 40px; height: 40px; top: 40px; }
+}
+.compare.reveal:not(.isIn):not(.isTouched) .compare__box {
+  clip-path: inset(100% 0 0 0);
+}

@@ -52,7 +52,7 @@ const EASE_OUT = cubicBezier(0, 0, 0.58, 1);
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const rgb = c => `rgb(${c.map(Math.round).join(',')})`;
 
-function mountCharacter(host, { trigger = host, onEnter, label = 'Character' } = {}) {
+function mountCharacter(host, { trigger = host, onEnter, label = 'Character', autoplay = false } = {}) {
   // unique ids so several characters can live on one page
   const uid = 'c' + Math.random().toString(36).slice(2, 8);
   host.innerHTML = TEMPLATE
@@ -117,19 +117,32 @@ function mountCharacter(host, { trigger = host, onEnter, label = 'Character' } =
 
   // ---- interaction ----
   let leaveTimer = 0;
-  const enter = () => { clearTimeout(leaveTimer); onEnter?.(); playChain(); };
+  let loopTimer = 0;
+  const loop = () => {
+    playChain();
+    loopTimer = setTimeout(() => {
+      tweenTo(0, LEAVE_MS);
+      loopTimer = setTimeout(loop, 1400);
+    }, 1300);
+  };
+  const startLoop = (wait) => {
+    if (autoplay && !reduced) loopTimer = setTimeout(loop, wait);
+  };
+  const enter = () => { clearTimeout(leaveTimer); clearTimeout(loopTimer); onEnter?.(); playChain(); };
   const leave = e => {
     // on touch, pointerleave fires right on finger-up; hold the happy face briefly so it's visible
     const hold = e?.pointerType === 'touch' ? 450 : 0;
     clearTimeout(leaveTimer);
     leaveTimer = setTimeout(() => tweenTo(0, LEAVE_MS), hold);
+    startLoop(1400);
   };
   trigger.addEventListener('pointerenter', enter);
   trigger.addEventListener('pointerleave', leave);
   render();
+  startLoop(600);
 
   return function destroy() {
-    token++; cancelAnimationFrame(raf); clearTimeout(leaveTimer);
+    token++; cancelAnimationFrame(raf); clearTimeout(leaveTimer); clearTimeout(loopTimer);
     trigger.removeEventListener('pointerenter', enter);
     trigger.removeEventListener('pointerleave', leave);
     host.innerHTML = '';
@@ -137,7 +150,7 @@ function mountCharacter(host, { trigger = host, onEnter, label = 'Character' } =
 }
 
 
-export default function CharacterHover({ size = 300, label = "Farh's character", className = "", triggerRef }) {
+export default function CharacterHover({ size = 300, label = "Farh's character", className = "", triggerRef, autoplay = false }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -145,9 +158,10 @@ export default function CharacterHover({ size = 300, label = "Farh's character",
       trigger: triggerRef?.current || ref.current,
       onEnter: () => playSound("character", { volume: 0.6 }),
       label,
+      autoplay,
     });
     return destroy;
-  }, [label, triggerRef]);
+  }, [label, triggerRef, autoplay]);
 
   return (
     <div

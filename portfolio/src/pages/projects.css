@@ -1,7 +1,10 @@
+.page.projects {
+  margin-top: 22px;
+}
 .projects {
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 3vw, 48px);
+  gap: 32px;
   width: min(1148px, 100% - 2 * clamp(16px, 5vw, 66px));
   margin-inline: auto;
   padding: 0 0 100px;

@@ -47,18 +47,77 @@
 
 .headerNav .navLink:focus-visible { outline: none; }
 
-/* burger panel version */
 .mobile .headerNav {
+    --nav-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    flex: 1 1 0;
     width: auto;
-    height: 64px;
+    min-height: 84px;
     border-right: 0;
-    border-bottom: 3px solid var(--nav-ink);
+    border-bottom: 2px solid var(--nav-ink);
 }
+.mobile .headerNav:last-child { border-bottom: 0; }
 .mobile .headerNav .navLink {
     justify-content: flex-start;
-    padding-left: 24px;
+    align-items: center;
+    gap: 16px;
+    padding: 0 24px;
+    color: var(--nav-ink);
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    opacity: 0;
+    translate: 0 32px;
+    transition:
+        color 0.4s var(--nav-ease),
+        opacity 0.3s ease,
+        translate 0.3s ease;
 }
-.mobile .headerNav:last-child { border-bottom-width: 4px; }
+.mobile .headerNav .navLink::after {
+    content: "";
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    background: url("../../assets/arrow.svg") center / contain no-repeat;
+    opacity: 0;
+    translate: -12px 0;
+    transition: opacity 0.3s ease, translate 0.4s var(--nav-ease-out);
+}
+.mobile .headerNav:hover .navLink::after,
+.mobile .headerNav:focus-within .navLink::after,
+.mobile .headerNav.active .navLink::after {
+    opacity: 1;
+    translate: 0 0;
+}
+.mobile .navNum {
+    align-self: flex-start;
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--nav-fill);
+    transition: color 0.3s var(--nav-ease);
+}
+.mobile .headerNav:hover .navNum,
+.mobile .headerNav:focus-within .navNum,
+.mobile .headerNav.active .navNum {
+    color: var(--nav-ink);
+}
+.menuOpen .mobile .headerNav .navLink {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+        color 0.4s var(--nav-ease),
+        opacity 0.4s ease calc(0.18s + var(--i, 0) * 0.07s),
+        translate 0.6s var(--nav-ease-out) calc(0.18s + var(--i, 0) * 0.07s);
+}
+
+@media (max-width: 560px) {
+    .mobile .headerNav { min-height: 72px; }
+    .mobile .headerNav .navLink { gap: 12px; padding: 0 20px; font-size: 36px; }
+    .mobile .headerNav .navLink::after { width: 34px; height: 34px; }
+    .mobile .navNum { margin-top: 4px; font-size: 14px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
     .headerNav::before,

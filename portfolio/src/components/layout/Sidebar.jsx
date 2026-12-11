@@ -11,10 +11,9 @@ const PLACEHOLDER = [
 ];
 const PHONE = '(max-width: 600px)';
 
-// startClosed: begin tucked away (it still slides out when you scroll up or click it)
-export default function Sidebar({ delay = 0, startClosed = false }) {
+export default function Sidebar({ delay = 0, startOpen = false }) {
   const [items, setItems] = useState(PLACEHOLDER);
-  const [open, setOpen] = useState(() => !startClosed && !window.matchMedia(PHONE).matches);
+  const [open, setOpen] = useState(() => startOpen && !window.matchMedia(PHONE).matches);
   const lastY = useRef(window.scrollY);
 
   useEffect(() => {
@@ -45,13 +44,13 @@ export default function Sidebar({ delay = 0, startClosed = false }) {
       const y = window.scrollY;
       const dy = y - lastY.current;
       if (Math.abs(dy) < 8) return;
-      if (dy > 0 && y > 120) setOpen(false); 
-      else if (dy < 0 && !window.matchMedia(PHONE).matches) setOpen(true); 
+      if (dy > 0 && y > 120) setOpen(false);
+      else if (dy < 0 && startOpen && !window.matchMedia(PHONE).matches) setOpen(true);
       lastY.current = y;
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [startOpen]);
 
   const onBarClick = (e) => {
     const onLink = e.target.closest('a');
@@ -68,7 +67,7 @@ export default function Sidebar({ delay = 0, startClosed = false }) {
       style={{ '--delay': `${delay}ms` }}
       aria-label="Social links"
       onClick={onBarClick}
-      onFocus={() => setOpen(true)} // tabbing into a link slides it out
+      onFocus={() => setOpen(true)}
     >
       <div className="sidebar__panel">
         <ul className="sidebar__list">

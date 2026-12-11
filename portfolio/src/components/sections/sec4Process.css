@@ -89,23 +89,17 @@
 
 .sec4__pin {
   position: absolute;
-  top: 14px;
-  left: 50%;
-  width: 26px;
-  height: 26px;
-  margin-left: -13px;
-  border-radius: 50%;
-  border: 2.5px solid var(--mediumBlack);
-  box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.35);
+  top: -21px;
+  left: calc(50% - 15px);
+  z-index: 1;
+  width: 58px;
+  height: auto;
+  pointer-events: none;
 }
 
-.sec4__pin--yellow,
 .sec4__badge--yellow { background: var(--extraAccent); }
-.sec4__pin--teal,
 .sec4__badge--teal { background: var(--accent2Lvl1); }
-.sec4__pin--pink,
 .sec4__badge--pink { background: var(--accent1Lvl2); }
-.sec4__pin--cream,
 .sec4__badge--cream { background: var(--secondaryBg); }
 
 .sec4__stepTop {
@@ -199,6 +193,7 @@
   .sec4__title { font-size: 26px; }
   .sec4__text { font-size: 15px; }
   .sec4__badge { width: 54px; height: 54px; }
+  .sec4__pin { top: -18px; left: calc(50% - 13px); width: 50px; }
   .sec4__lead { font-size: 16px; }
 }
 
@@ -228,23 +223,47 @@
 
   .sec4__inner {
     gap: 28px;
-    padding: 36px 6px 48px;
+    padding: 36px 6px 64px;
     border-width: 30px;
     border-image-width: 30px;
   }
 
   .sec4__stack {
-    gap: 24px;
+    gap: 80px;
   }
 
   .sec4__step {
-    position: static;
+    top: calc(96px + var(--i) * 20px);
+    gap: 8px;
     aspect-ratio: auto;
-    padding: 46px 24px 56px;
+    min-height: 360px;
+    padding: 30px 20px 48px;
+    isolation: isolate;
   }
 
-  .sec4__num { font-size: 52px; }
-  .sec4__title { font-size: 24px; }
-  .sec4__text { font-size: 15px; }
-  .sec4__badge { width: 50px; height: 50px; }
+  .sec4__step::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 1.1%;
+    height: 50%;
+    z-index: -1;
+    background: var(--mainBg);
+  }
+
+  .sec4__stepTop { margin-bottom: 0; }
+  .sec4__num { font-size: 34px; }
+  .sec4__title { font-size: 19px; }
+  .sec4__text { font-size: 12.5px; line-height: 1.4; }
+  .sec4__badge { width: 40px; height: 40px; box-shadow: 2px 3px 0 var(--mediumBlack); }
+  .sec4__chips { gap: 5px; margin-top: 0; }
+  .sec4__chips li { font-size: 11px; padding: 3px 9px; }
+  .sec4__pin { top: -16px; left: calc(50% - 11px); width: 44px; }
+}
+
+@media (max-width: 390px) {
+  .sec4__step {
+    min-height: 390px;
+  }
 }

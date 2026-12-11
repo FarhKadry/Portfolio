@@ -18,18 +18,25 @@ const QUERIES = {
   phone: '(max-width: 600px)',
   tablet: '(min-width: 601px) and (max-width: 1024px)',
 };
+// The launch screen and the preloaders only use the tall tablet frame on portrait
+// screens; landscape tablets get the desktop frame so it fills the screen.
+const SCENE_QUERIES = { ...QUERIES, tablet: `${QUERIES.tablet} and (orientation: portrait)` };
+
 const subscribe = (cb) => {
-  const lists = Object.values(QUERIES).map((q) => window.matchMedia(q));
+  const lists = [...Object.values(QUERIES), SCENE_QUERIES.tablet].map((q) => window.matchMedia(q));
   lists.forEach((mq) => mq.addEventListener('change', cb));
   return () => lists.forEach((mq) => mq.removeEventListener('change', cb));
 };
-const getLayout = () =>
-  window.matchMedia(QUERIES.phone).matches
+const reader = (queries) => () =>
+  window.matchMedia(queries.phone).matches
     ? 'phone'
-    : window.matchMedia(QUERIES.tablet).matches
+    : window.matchMedia(queries.tablet).matches
       ? 'tablet'
       : 'desktop';
+const getLayout = reader(QUERIES);
+const getSceneLayout = reader(SCENE_QUERIES);
 export const useLayout = () => useSyncExternalStore(subscribe, getLayout);
+export const useSceneLayout = () => useSyncExternalStore(subscribe, getSceneLayout);
 
 // Animation timeline (ms).
 // Preloader: plays first; when loading is done its window shrinks into the

@@ -10,6 +10,7 @@ import ShowcaseShelf from '../components/sections/showcaseShelf';
 import IntroStatement from '../components/sections/introStatement';
 import Sec3Landing from '../components/sections/sec3Landing';
 import Sec4Process from '../components/sections/sec4Process';
+import ProjectPopup from '../components/common/projectPopup';
 
 // Splits a line into words, and each word into letters that animate in one after another
 // (.charIn in animations.css).
@@ -35,7 +36,7 @@ export default function Home() {
     <>
     <Header />
     <main className="page">
-      <Sidebar startClosed />
+      <Sidebar />
       <div className="home__hero">
       <h1 className="home__title text_extraBold font_mainBg text_strokeEm text_shadowEm text_alignCenter lineHeight1">
         {/* read as one line by screen readers; the animated letters are hidden from them */}
@@ -57,6 +58,7 @@ export default function Home() {
       <Sec4Process />
     </main>
     <Footer />
+    <ProjectPopup />
     </>
 
   );

@@ -1,0 +1,115 @@
+.thankYou {
+  --px: 0;
+  --py: 0;
+  --follow: 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  height: calc(100dvh - 76px);
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--accent1Lvl1);
+}
+
+.thankYou__stage {
+  --u: calc(100cqw / 1280);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(1000px, calc((100dvh - 76px) * 1280 / 790));
+  aspect-ratio: 1280 / 744;
+  translate: -50% -50%;
+  container-type: inline-size;
+}
+
+.thankYou__tile {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  translate: calc(var(--px) * var(--d) * -1) calc(var(--py) * var(--d) * -0.7);
+  transition: translate var(--follow);
+}
+.thankYou__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.thankYou__tile--clip {
+  overflow: hidden;
+  border-radius: calc(12 * var(--u));
+}
+.thankYou__tile--clip img {
+  object-fit: cover;
+}
+.thankYou__tile--in {
+  animation: thankYou-tile-in 700ms cubic-bezier(0.22, 1, 0.36, 1) calc(250ms + var(--delay)) both;
+}
+@keyframes thankYou-tile-in {
+  0% { opacity: 0; transform: translateY(calc(26 * var(--u))) scale(0.96); }
+  55% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+
+.thankYou__overlay {
+  position: absolute;
+  inset: 0 -30%;
+  pointer-events: none;
+  background: linear-gradient(to top, var(--accent1Lvl1) 2%, rgba(246, 59, 123, 0) 48%, rgba(246, 59, 123, 0) 54%, var(--accent1Lvl1) 94%);
+}
+
+.thankYou__center {
+  position: absolute;
+  left: 50%;
+  top: calc(235 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(48 * var(--u));
+  translate: calc(-50% + var(--px) * 8px) calc(var(--py) * 6px);
+  transition: translate var(--follow);
+}
+
+.thankYou__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.78;
+}
+.thankYou__line {
+  white-space: nowrap;
+}
+.thankYou__script {
+  font-size: max(56px, calc(85.6 * var(--u)));
+  letter-spacing: -0.12em;
+}
+.thankYou__bold {
+  font-size: max(42px, calc(64.2 * var(--u)));
+  letter-spacing: -0.07em;
+}
+.thankYou__smiley {
+  position: absolute;
+  right: -48%;
+  top: -18%;
+  width: max(62px, calc(92 * var(--u)));
+  height: auto;
+  animation: spring-in 600ms var(--spring) 500ms both;
+}
+.thankYou__btn {
+  --delay: 250ms;
+}
+
+@media (max-width: 900px) {
+  .thankYou {
+    height: calc(100dvh - 66px);
+  }
+  .thankYou__stage {
+    width: max(100%, calc((100dvh - 66px) * 1280 / 790));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thankYou__tile--in,
+  .thankYou__smiley {
+    animation: none;
+  }
+}

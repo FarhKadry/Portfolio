@@ -1,0 +1,80 @@
+.mockups {
+  --s: 1;
+  --gap: calc(239.49px * var(--s));
+  width: calc(572px * var(--s));
+  max-width: 100%;
+  height: calc(352px * var(--s));
+  margin-inline: auto;
+}
+.mockups--two {
+  height: calc(352px * var(--s) + var(--gap));
+}
+.mockup {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(572px * var(--s));
+  height: calc(352px * var(--s));
+  filter: drop-shadow(-4.4px 28px 0 var(--mediumBlack));
+  transition: none;
+}
+.mockup + .mockup {
+  top: var(--gap);
+}
+.mockup__stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 572px;
+  height: 352px;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+}
+.mockup__bg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.mockup__screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 198.873px;
+  height: 426.478px;
+  border-radius: 41.294px;
+  overflow: hidden;
+  background: #020202;
+  transform-origin: 0 0;
+  transform: matrix(0.857167, -0.515038, 0.87462, 0.48481, 15.584, 110.718);
+}
+.mockup__screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@supports (animation-timeline: view()) {
+  .mockup.scrollAnimate {
+    --from: 30px;
+    animation-name: mockup-spread;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .mockups--two .mockup.scrollAnimate:first-child { --from: calc(var(--gap) / 2); }
+  .mockups--two .mockup.scrollAnimate + .mockup { --from: calc(var(--gap) / -2); }
+}
+@keyframes mockup-spread {
+  from { translate: 0 var(--from); filter: drop-shadow(0 0 0 var(--mediumBlack)); }
+  to { translate: 0 0; filter: drop-shadow(-4.4px 28px 0 var(--mediumBlack)); }
+}
+
+@media (max-width: 1150px) {
+  .mockups { --s: 0.79; }
+}
+@media (max-width: 560px) {
+  .mockups { --s: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mockup.scrollAnimate { animation: none; }
+}

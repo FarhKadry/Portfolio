@@ -9,6 +9,8 @@ import icon05 from '../../assets/icon05.svg';
 import icon06 from '../../assets/icon06.svg';
 import icon01 from '../../assets/icon01.svg';
 import icon07 from '../../assets/icon07.svg';
+import pin01 from '../../assets/pin01.svg';
+import pin02 from '../../assets/pin02.svg';
 import './sec4Process.css';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -51,7 +53,7 @@ const STEPS = [
 function Step({ step, index }) {
   return (
     <article className="sec4__step" style={{ '--i': index }}>
-      <span className={`sec4__pin sec4__pin--${step.color}`} aria-hidden="true" />
+      <img className="sec4__pin" src={index % 2 ? pin02 : pin01} alt="" aria-hidden="true" />
       <div className="sec4__stepTop">
         <span className="sec4__num" aria-hidden="true">{step.num}</span>
         <span className={`sec4__badge sec4__badge--${step.color}`}>
@@ -75,28 +77,23 @@ export default function Sec4Process() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(
-        { big: '(min-width: 541px)', reduce: '(prefers-reduced-motion: reduce)' },
-        ({ conditions }) => {
-          if (!conditions.big || conditions.reduce) return;
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap
+          .timeline({ scrollTrigger: { trigger: '.sec4__head', start: 'top 90%', end: 'top 40%', scrub: 0.6 } })
+          .from('.sec4__head .subheading', { opacity: 0, scale: 0.5, rotation: -6, transformOrigin: '0% 100%', ease: 'back.out(2)', duration: 1 })
+          .from('.sec4__heading .w', { opacity: 0, yPercent: 70, rotation: () => gsap.utils.random(-12, 12), ease: 'back.out(1.8)', duration: 1, stagger: 0.25 }, '-=0.5')
+          .from('.sec4__star', { opacity: 0, scale: 0, rotation: -120, ease: 'back.out(3)', duration: 0.8 }, '-=0.3')
+          .from('.sec4__lead', { opacity: 0, y: 20, duration: 0.8 }, '-=0.4');
 
-          gsap
-            .timeline({ scrollTrigger: { trigger: '.sec4__head', start: 'top 90%', end: 'top 40%', scrub: 0.6 } })
-            .from('.sec4__head .subheading', { opacity: 0, scale: 0.5, rotation: -6, transformOrigin: '0% 100%', ease: 'back.out(2)', duration: 1 })
-            .from('.sec4__heading .w', { opacity: 0, yPercent: 70, rotation: () => gsap.utils.random(-12, 12), ease: 'back.out(1.8)', duration: 1, stagger: 0.25 }, '-=0.5')
-            .from('.sec4__star', { opacity: 0, scale: 0, rotation: -120, ease: 'back.out(3)', duration: 0.8 }, '-=0.3')
-            .from('.sec4__lead', { opacity: 0, y: 20, duration: 0.8 }, '-=0.4');
-
-          const cards = gsap.utils.toArray('.sec4__step');
-          cards.forEach((card, i) => {
-            gsap.from(card, { opacity: 0, y: 60, rotation: i % 2 ? 4 : -4, ease: 'back.out(1.6)', scrollTrigger: { trigger: card, start: 'top 95%', end: 'top 70%', scrub: 0.6 } });
-            const next = cards[i + 1];
-            if (next) {
-              gsap.to(card, { scale: 0.92, rotation: i % 2 ? 2.5 : -2.5, ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 25%', scrub: true } });
-            }
-          });
-        }
-      );
+        const cards = gsap.utils.toArray('.sec4__step');
+        cards.forEach((card, i) => {
+          gsap.from(card, { opacity: 0, y: 60, rotation: i % 2 ? 4 : -4, ease: 'back.out(1.6)', scrollTrigger: { trigger: card, start: 'top 95%', end: 'top 70%', scrub: 0.6 } });
+          const next = cards[i + 1];
+          if (next) {
+            gsap.to(card, { scale: 0.92, rotation: i % 2 ? 2.5 : -2.5, ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 25%', scrub: true } });
+          }
+        });
+      });
     },
     { scope: root }
   );

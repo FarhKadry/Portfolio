@@ -32,17 +32,20 @@
 
 /* ---------- Phones ---------- */
 .sec3__phones {
+  width: 100%;
+}
+
+.sec3__track {
   display: flex;
   justify-content: center;
   align-items: flex-start;
   gap: clamp(14px, 1.7vw, 22px);
-  width: 100%;
 }
 
 .sec3__phone {
   flex: none;
   width: clamp(110px, 15.4vw, 197px);
-  margin-top: clamp(24px, 3.7vw, 47px); /* side phones sit lower */
+  margin-top: clamp(24px, 3.7vw, 47px);
 }
 
 .sec3__phone--featured {
@@ -50,25 +53,44 @@
   margin-top: 0;
 }
 
-/* phones: a sideways swipe row instead of squeezing three phones in */
+.sec3__phone:nth-child(n + 4) {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .sec3__phones {
-    justify-content: flex-start;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding: 0 12vw 40px;
-    scrollbar-width: none;
+    width: calc(100% + 40px);
+    margin: 0 -20px;
+    padding-bottom: 32px;
+    overflow: hidden;
   }
 
-  .sec3__phones::-webkit-scrollbar {
-    display: none;
+  .sec3__track {
+    justify-content: flex-start;
+    width: max-content;
+    gap: 0;
+    animation: scrollRight 18s linear infinite reverse;
+  }
+
+  .sec3__track:hover {
+    animation-play-state: paused;
   }
 
   .sec3__phone,
-  .sec3__phone--featured {
-    width: 62vw;
-    margin-top: 0;
-    scroll-snap-align: center;
+  .sec3__phone--featured,
+  .sec3__phone:nth-child(n + 4) {
+    display: block;
+    width: 128px;
+    margin: 0 16px 0 0;
+  }
+
+  .sec3__phone .phone__title {
+    font-size: 10.5cqw;
+  }
+
+  .sec3__phone .phone__tags {
+    width: 80cqw;
+    font-size: 5.5cqw;
   }
 }
 
